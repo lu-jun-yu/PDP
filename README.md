@@ -2,7 +2,7 @@
 
 English | [中文](README.zh-CN.md)
 
-**Paper:** Preprint coming soon
+**Paper:** Link to be added after acceptance.
 
 ![Two-stage view of PDP](assets/Two_Stage.png)
 
@@ -19,7 +19,16 @@ Four labels:
 - `SNP`: Statutory Non-Prosecution
 - `IENP`: Insufficient-Evidence Non-Prosecution
 
-PDP-Bench contains **4,630** publicly released Chinese prosecutorial decisions from **January 2014 to March 2026**, covering all **31 provincial-level administrative regions** of mainland China. Each sample retains its public source URL and provides structured fields, cited law articles, the prosecution decision, and original prosecutorial reasoning.
+PDP-Bench contains **3,950** curated Chinese prosecutorial decisions dated **2014-01-24 to 2026-02-28**, spanning **190 normalized charges**, **802 procuratorates**, and all **31 provincial-level regions** of mainland China. Each sample provides structured input fields, cited law articles, a decision label, and original prosecutorial reasoning.
+
+| Split | P | DNP | SNP | IENP | Total |
+|---|---:|---:|---:|---:|---:|
+| `test` | 3,160 | 569 | 100 | 121 | 3,950 |
+| `test_rq2` | 25 | 25 | 25 | 25 | 100 |
+
+`test_rq2` is an exact subset of `test`, not 100 additional cases. The 4:1 P:NP ratio describes the curated benchmark, not an unbiased population sample. Only `person_info`, `procedure`, and `fact` are model inputs; labels, cited articles, and original reasoning must not be supplied as input.
+
+The current release is governed by the [Research-only License](LICENSE.pdp-bench.md). It is restricted to non-commercial research and education, not operational legal decision-making or identification of case subjects.
 
 ![PDP-Bench overview](assets/pdp_bench_overview.png)
 
@@ -29,7 +38,7 @@ This project studies three empirical questions:
 
 1. Does PDP challenge current SOTA LLMs?
 2. Can test-time scaling, legal-domain specialization, or prompt-side knowledge augmentation solve PDP?
-3. Can class-augmented RLVR / DAPO improve discrimination on minority prosecution-decision boundaries?
+3. Can class augmentation under simple outcome rewards improve PDP with DAPO or GSPO?
 
 Experiments report `Macro-F1`, `Micro-F1`, and class-level F1 at two granularities: `PDP L1` for binary NP/P classification and `PDP L2` for the four-way PDP setting.
 
@@ -45,13 +54,11 @@ PDP-Bench exposes liability boundaries that trial-stage LJP does not fully cover
 
 ![RQ3 class-prior intervention](assets/rq3_class_prior_intervention.png)
 
-Increasing the target-class training proportion mainly shifts prediction preferences and does not consistently translate into generalizable class-level F1 gains.
-
-### DAPO Reward Curves
+### DAPO and GSPO Reward Curves
 
 ![RQ3 reward curves](assets/rq3_reward_curves.png)
 
-The reward curves show optimization dynamics across different class-prior intervention groups during DAPO training.
+The reward curves show DAPO and GSPO training dynamics. The training runs have not changed, so these curves do not need evaluation-set updates.
 
 ## Repository Layout
 
@@ -97,7 +104,7 @@ $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 
 Evaluation scripts expect local HuggingFace `DatasetDict` directories:
 
-- `data/pdp4k`: PDP-Bench test data, usually with `test` and `test_rq2` splits
+- `data/PDP-Bench`: current benchmark, with `test` and `test_rq2` splits
 - `data/pdp2k_rq3`: RQ3 training data with class-prior intervention splits
 
 Common RQ3 splits:
@@ -116,7 +123,7 @@ Common RQ3 splits:
 ```bash
 python eval/evaluate_vllm.py \
   --model-path models/Qwen3-8B \
-  --data-path data/pdp4k \
+  --data-path data/PDP-Bench \
   --split test \
   --output-dir results/vllm/Qwen3-8B
 ```
@@ -135,7 +142,7 @@ Common options:
 ```bash
 python eval/evaluate_openrouter.py \
   --model qwen/qwen3.6-max-preview \
-  --data-path data/pdp4k \
+  --data-path data/PDP-Bench \
   --split test \
   --output-dir results/RQ1 \
   --prompt-variant original \

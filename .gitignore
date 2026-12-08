@@ -2,6 +2,7 @@ __pycache__
 models/
 token.json
 setup_resources.py
+results_v1/
 results/
 results/*.jsonl
 data
@@ -9,3 +10,5 @@ paper/
 .claude
 old/
 Rebuttal/
+Expand/
+data_process/Stage1

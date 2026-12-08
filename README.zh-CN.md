@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-**论文：** 预印本即将发布
+**论文：** 录用后补充链接。
 
 ![PDP 两阶段视图](assets/Two_Stage.png)
 
@@ -19,7 +19,16 @@
 - `SNP`：法定不起诉
 - `IENP`：存疑不起诉
 
-PDP-Bench 当前包含 **4,630** 条公开中文检察文书样本，时间跨度为 **2014 年 1 月至 2026 年 3 月**，覆盖中国大陆 **31 个省级行政区**。每条样本保留公开来源链接，并包含结构化字段、适用法条、公诉决定和原始审查意见等信息。
+PDP-Bench 当前包含 **3,950** 条经整理的中文检察文书样本，实际文书日期为 **2014-01-24 至 2026-02-28**，覆盖 **190 个规范罪名**、**802 个检察机关**及中国大陆全部 **31 个省级行政区**。每条样本包含结构化输入、适用法条、公诉决定和原始审查意见。
+
+| Split | P 起诉 | DNP 相对不起诉 | SNP 法定不起诉 | IENP 存疑不起诉 | 合计 |
+|---|---:|---:|---:|---:|---:|
+| `test` | 3,160 | 569 | 100 | 121 | 3,950 |
+| `test_rq2` | 25 | 25 | 25 | 25 | 100 |
+
+`test_rq2` 是 `test` 的内容完全一致的子集，不是额外 100 条。P:NP = 4:1 描述整理后基准的比例，不意味着总体无偏代表性。模型只能读取 `person_info`、`procedure`、`fact`，不可将标签、参考法条或原始审查意见作为输入。
+
+当前发布版本采用 [Research-only License](LICENSE.pdp-bench.md)。仅限非商业研究和教学，禁止实际司法决策用途或重新识别当事人。
 
 ![PDP-Bench 概览](assets/pdp_bench_overview.png)
 
@@ -29,7 +38,7 @@ PDP-Bench 当前包含 **4,630** 条公开中文检察文书样本，时间跨�
 
 1. PDP 是否对当前 SOTA LLM 构成系统性挑战？
 2. test-time scaling、法律领域专门化和提示增强能否解决 PDP？
-3. 类别增强的 RLVR / DAPO 训练能否提升模型在少数类责任边界上的判别能力？
+3. 在简单结果奖励下，使用 DAPO 或 GSPO 进行类别增强能否改善 PDP？
 
 实验报告 `Macro-F1`、`Micro-F1` 和类别级 F1，并同时评估两种粒度：`PDP L1` 为起诉 / 不起诉二分类，`PDP L2` 为四分类。
 
@@ -45,13 +54,11 @@ PDP-Bench 暴露出传统审判阶段 LJP 难以覆盖的责任边界，尤其�
 
 ![RQ3 类别占比干预](assets/rq3_class_prior_intervention.png)
 
-提高目标类别训练占比主要改变预测偏好，并不稳定转化为可泛化的类别级 F1 提升。
-
-### DAPO 训练奖励曲线
+### DAPO 与 GSPO 训练奖励曲线
 
 ![RQ3 奖励曲线](assets/rq3_reward_curves.png)
 
-训练奖励曲线用于观察不同类别干预组在 DAPO 训练过程中的优化动态。
+奖励曲线展示 DAPO 和 GSPO 的训练动态。训练过程未变，因此不随评测集更新而重算。
 
 ## 仓库结构
 
@@ -97,7 +104,7 @@ $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 
 评测脚本默认读取本地 HuggingFace `DatasetDict` 目录：
 
-- `data/pdp4k`：PDP-Bench 测试数据，通常包含 `test` 与 `test_rq2` split
+- `data/PDP-Bench`：当前基准，包含 `test` 与 `test_rq2` split
 - `data/pdp2k_rq3`：RQ3 训练数据，包含不同类别占比干预 split
 
 常见 RQ3 split：
@@ -116,7 +123,7 @@ $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 ```bash
 python eval/evaluate_vllm.py \
   --model-path models/Qwen3-8B \
-  --data-path data/pdp4k \
+  --data-path data/PDP-Bench \
   --split test \
   --output-dir results/vllm/Qwen3-8B
 ```
@@ -135,7 +142,7 @@ python eval/evaluate_vllm.py \
 ```bash
 python eval/evaluate_openrouter.py \
   --model qwen/qwen3.6-max-preview \
-  --data-path data/pdp4k \
+  --data-path data/PDP-Bench \
   --split test \
   --output-dir results/RQ1 \
   --prompt-variant original \
