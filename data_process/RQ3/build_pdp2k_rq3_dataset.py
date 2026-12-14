@@ -24,9 +24,11 @@ from collections import Counter
 from pathlib import Path
 
 try:
-    from datasets import Dataset, DatasetDict, Features, Sequence, Value
+    from datasets import Dataset, DatasetDict, Features, Sequence, Value, load_from_disk
 except ImportError as exc:
     raise SystemExit("请先安装依赖: pip install datasets") from exc
+
+from test_overlap import TestOverlapIndex
 
 logging.basicConfig(
     level=logging.INFO,
@@ -103,7 +105,7 @@ def load_json(input_file: Path) -> list[dict]:
 
 
 def stratify_pools(
-    records: list[dict], rng: random.Random
+    records: list[dict], rng: random.Random, test_index: TestOverlapIndex
 ) -> dict[str, list[dict]]:
     buckets: dict[str, list[dict]] = {lab: [] for lab in LABEL_ORDER}
     unknown: list[str] = []
@@ -118,13 +120,14 @@ def stratify_pools(
         raise ValueError(f"存在未识别的 decision 标签: {dict(u)}")
 
     for lab in LABEL_ORDER:
+        rng.shuffle(buckets[lab])
+        buckets[lab] = [row for row in buckets[lab] if not test_index.matches(row)]
         need = POOL_SIZES[lab]
         avail = len(buckets[lab])
         if avail < need:
             raise ValueError(
                 f"标签「{lab}」可用样本 {avail} 条，少于池子需求 {need} 条"
             )
-        rng.shuffle(buckets[lab])
         buckets[lab] = buckets[lab][:need]
     return buckets
 
@@ -186,6 +189,7 @@ def main() -> None:
         default="",
         help="可选：将池子/sample id 摘要写入该 JSON 路径；默认 output-dir/manifest.json",
     )
+    parser.add_argument("--test-dir", type=Path, default=Path("data/PDP-Bench/test"))
     args = parser.parse_args()
 
     input_file = Path(args.input_file)
@@ -204,7 +208,10 @@ def main() -> None:
     records = load_json(input_file)
     logger.info("读取完成: %d 条", len(records))
 
-    pools = stratify_pools(records, rng)
+    test_rows = load_from_disk(str(args.test_dir))
+    if not isinstance(test_rows, Dataset) or not len(test_rows):
+        raise ValueError("Expected a nonempty held-out Dataset")
+    pools = stratify_pools(records, rng, TestOverlapIndex(test_rows))
     logger.info(
         "分层池子: %s",
         ", ".join(f"{k}={len(v)}" for k, v in pools.items()),
@@ -213,6 +220,9 @@ def main() -> None:
     splits: dict[str, Dataset] = {}
     manifest: dict = {
         "seed": args.seed,
+        "held_out_test_dir": args.test_dir.as_posix(),
+        "held_out_test_fingerprint": test_rows._fingerprint,
+        "overlap_rules": ["fact", "case_id_province_date"],
         "input_file": str(input_file.resolve()),
         "pool_sizes": POOL_SIZES,
         "pools": {

@@ -143,7 +143,12 @@ def normalize_article_number(article: str) -> str:
 
 def extract_id(text: str) -> str:
     """从文书正文提取案号作为 ID。"""
-    m = re.search(r"[\u4e00-\u9fff]+[〔\[]\d{4}[〕\]][A-Za-z]?\d+号", text)
+    # 同时兼容〔〕、[]、【】，以及一份文书合并列出的多个案号（如“第14、15号”）。
+    m = re.search(
+        r"[\u4e00-\u9fff]+[〔\[【]\d{4}[〕\]】]"
+        r"(?:第)?[A-Za-z]?\d+(?:[、，](?:第)?[A-Za-z]?\d+)*号",
+        text,
+    )
     return m.group() if m else ""
 
 
@@ -161,6 +166,25 @@ def extract_date_from_end(end_text: str) -> str | None:
         y, m, d = dates[-1]
         return f"{y}-{int(m):02d}-{int(d):02d}"
     return None
+
+
+def extract_flexible_date(text: str) -> str | None:
+    """提取文本中最后一个完整日期，兼容网页日期和“3年21日”类笔误。"""
+    matches = re.findall(
+        r"(\d{4})\s*(?:年|[-/.])\s*(\d{1,2})\s*(?:月|年|[-/.])\s*(\d{1,2})\s*日?",
+        text,
+    )
+    if not matches:
+        return None
+
+    year, month, day = matches[-1]
+    try:
+        # 使用 datetime 仅做日期合法性校验，避免输出如 2025-19-99 的伪日期。
+        from datetime import date
+        parsed = date(int(year), int(month), int(day))
+    except ValueError:
+        return None
+    return parsed.isoformat()
 
 
 def extract_procuratorate(body: str) -> str:
@@ -237,6 +261,28 @@ SECTION_ORDER = ["header", "person", "procedure", "fact",
                  "reasoning", "end", "tail"]
 
 
+def _looks_like_reasoning(para: str) -> bool:
+    """判断段落是否是裁量理由，而非事实叙述。
+
+    部分旧版网页文书省略“本院认为”，而是直接以“被不起诉人实施了……
+    刑法……决定不起诉”开始。该模式若不识别，会使理由段混入事实段。
+    """
+    if re.match(
+        r"(?:(?:综上|综上所述)[，,:：]?\s*)?(?:本院|承办人)(?:审查|仍然?)?认为",
+        para,
+    ):
+        return True
+    if re.match(r"经(?:本院|依法)审查(?:，)?认为|本院依据", para):
+        return True
+    if re.match(r"经本院审查认定", para):
+        return True
+    if re.match(r"(?:被不起诉人|犯罪嫌疑人).{0,80}(?:实施了|行为).{0,100}《(?:中华人民共和国)?刑法》", para):
+        return True
+    if re.match(r"经(?:本院|依法)?审查.{0,80}(?:证据不足|事实不清|不符合起诉条件|决定不起诉)", para):
+        return True
+    return False
+
+
 def _detect_paragraph_section(para: str, current: str, doc_type: str):
     """判断单个段落所属 section，返回 section 名或 None（保持当前 section）。
 
@@ -250,6 +296,11 @@ def _detect_paragraph_section(para: str, current: str, doc_type: str):
 
     # ---- header（仅当当前仍在 header 时）----
     if current == "header":
+        # 少数公开文书未披露当事人信息，标题后直接进入程序段或理由段。
+        if stripped.startswith("本案由"):
+            return "procedure"
+        if _looks_like_reasoning(stripped):
+            return "reasoning"
         # 以"被不起诉人"/"被告人"/"被不起诉单位"开头 → 进入 person
         # 支持编号前缀，如 "1.被告人xxx"、"1、被告人xxx"
         if re.match(r"(?:\d+[.、．]\s*)?(?:被不起诉人|被不起诉单位|被告人|犯罪嫌疑人)", stripped):
@@ -265,11 +316,30 @@ def _detect_paragraph_section(para: str, current: str, doc_type: str):
 
     # ---- person → procedure ----
     if cur_idx == SECTION_ORDER.index("person"):
-        if stripped.startswith("本案由"):
+        if stripped.startswith("本案由") or re.match(
+            r"(?:被不起诉(?:人|单位)|犯罪嫌疑人).{0,240}(?:一案|涉嫌.+?罪).{0,120}"
+            r"(?:由|经).{0,80}侦查终结",
+            stripped,
+        ):
             return "procedure"
 
+    # 部分文书省略程序段，直接从当事人信息进入事实或理由；只允许明确的
+    # 分段信号触发跳转，避免把多名当事人的信息误识别为事实。
+    if cur_idx == SECTION_ORDER.index("person") and _looks_like_reasoning(stripped):
+        return "reasoning"
+
+    # 先识别理由段，再识别事实段。否则“经本院审查认定……不构成犯罪”会被
+    # 事实段模式提前截获，从而丢失裁判理由。
+    if cur_idx in (SECTION_ORDER.index("procedure"), SECTION_ORDER.index("fact")):
+        if _looks_like_reasoning(stripped):
+            return "reasoning"
+
     # ---- procedure / fact → fact ----
-    if cur_idx == SECTION_ORDER.index("procedure") or cur_idx == SECTION_ORDER.index("fact"):
+    if cur_idx in (
+        SECTION_ORDER.index("person"),
+        SECTION_ORDER.index("procedure"),
+        SECTION_ORDER.index("fact"),
+    ):
         # 标准事实标记
         fact_pats = [
             r"经本院依法审查查明", r"经依法审查查明", r"现依法审查查明",
@@ -303,13 +373,21 @@ def _detect_paragraph_section(para: str, current: str, doc_type: str):
     # 防止从 person/procedure 直接跳到 reasoning 导致 fact 被跳过。
     # 注意：所有模式使用 re.match（段落开头），避免在长事实段中间误触发。
     if cur_idx == SECTION_ORDER.index("fact"):
-        if re.match(r"本院(?:审查|仍然?)?认为", stripped):
-            return "reasoning"
-        if re.match(r"经(?:本院|依法)审查(?:，)?认为|本院依据", stripped):
-            return "reasoning"
         # 存疑不起诉：经（本院）审查并（经X次）退回补充侦查/调查
         if re.match(r"经(?:本院|依法)?审查并(?:经)?(?:[一二三四五六七八九两\d]+次)?(?:退回)?补充(?:侦查|调查)", stripped):
             return "reasoning"
+
+    # ---- procedure → fact / reasoning（无标准标题的旧版文书）----
+    if cur_idx == SECTION_ORDER.index("procedure"):
+        if _looks_like_reasoning(stripped):
+            return "reasoning"
+        # 程序段之后第一个非签署、非救济告知的实质段落默认为事实段。这样可覆盖
+        # 未写“经审查查明”的旧文书，同时不会把“本院认为”吞入事实段。
+        if not re.match(
+            r"(?:此致|被不起诉人如(?:果)?不服|被害人(?:的?(?:近亲属|法定代理人|家属))?如(?:果)?不服)",
+            stripped,
+        ) and not re.match(r".{0,10}(?:人民检察院|检察院)\s*$", stripped):
+            return "fact"
 
     # ---- → end ----
     if cur_idx == SECTION_ORDER.index("reasoning"):
@@ -341,6 +419,16 @@ def classify_paragraphs(body: str, doc_type: str = "non_prosecution") -> dict:
     Returns:
         dict[str, str]，key 为 section 名（person/procedure/fact/...），value 为文本
     """
+    # 旧网页常将“……足以认定。本院认为……”置于同一长段。先在明确的
+    # 句末和理由段引导语之间补分段，避免事实与理由被整体归到事实段。
+    body = re.sub(
+        r"(?<=[。；])\s*(?=(?:(?:综上|综上所述)[，,:：]?\s*)?(?:本院|承办人)(?:审查|仍然?)?认为)",
+        "\n",
+        body,
+    )
+    # “经审查并退回补充侦查，本院仍然认为……”常与事实写在同一段，
+    # 其逗号后的“本院仍然认为”已明确进入裁判理由，可安全拆分。
+    body = re.sub(r"(?<=，)\s*(?=本院仍然认为)", "\n", body)
     paragraphs = body.split("\n")
     current = "header"
     sections = defaultdict(list)
@@ -412,9 +500,14 @@ def detect_decision_type(reasoning: str) -> str | None:
         3. 相对不起诉：犯罪情节轻微、不需要判处刑罚（刑诉法第177条第2款）
 
     Returns:
-        '法定不起诉' | '存疑不起诉' | '相对不起诉' | None（无法分类）
+        '起诉' | '法定不起诉' | '存疑不起诉' | '相对不起诉' | None（无法分类）
     """
     c = reasoning
+
+    # 个别文书被放入错误的源目录，目录名不可作为决定类型的唯一依据。
+    # 以理由段的明确裁判语句为准，可覆盖“提起公诉”与“起诉至某法院”两种写法。
+    if re.search(r"(?:提起|特提起)公诉|起诉至.{0,50}人民法院", c):
+        return "起诉"
 
     # === 第一类：法定不起诉（绝对不构成犯罪）===
     # 法条依据：刑诉法第16条、第177条第1款
@@ -422,15 +515,22 @@ def detect_decision_type(reasoning: str) -> str | None:
     # 支持格式变体：缺字（一百七七条）、"之二"替代"第二款"、"条二款"省略"第"等
     # 注意：177条和175条号码足够独特，无需法律名称约束；16条较短，保留法律名称要求
     _m177 = r"(?:一百七十七|一百七七|177)\s*条?"
+    _m173 = r"(?:一百七十三|一百七三|173)\s*条?"
     # has_177_1 保留刑事诉讼法前缀（放宽至50字间距），避免匹配刑法第177条（伪造金融票证罪）
     has_177_1 = bool(re.search(r"刑事诉讼法[》]?.{0,50}" + _m177 + r"\s*(?:之规定\s*)?第?(?:一|1)\s*[款项]", c))
     has_177_2 = bool(re.search(_m177 + r"\s*(?:之规定\s*)?(?:第?(?:二|2)\s*款|之二)", c))
+    # 2018 年修法前，相对不起诉通常援引刑诉法第一百七十三条第二款。
+    has_173_2 = bool(re.search(_m173 + r"\s*(?:之规定\s*)?(?:第?(?:二|2)\s*款|之二)", c))
+    has_15 = bool(re.search(r"刑事诉讼法[》]?.{0,50}第(?:十五|15)条", c))
     has_16 = bool(re.search(r"刑事诉讼法[》]?.{0,50}第(?:十六|16)条", c))
 
     # 同时引用第一款和第二款，文书异常，归入 unknown
     if has_177_1 and has_177_2:
         return None
     if has_16 or (has_177_1 and not has_177_2):
+        return "法定不起诉"
+    # 刑诉法第十五条第五项：犯罪嫌疑人、被告人死亡的，依法不追究刑事责任。
+    if has_15 and re.search(r"(?:被不起诉人|犯罪嫌疑人|被告人).{0,40}死亡", c):
         return "法定不起诉"
     if any(kw in c for kw in [
         "不构成犯罪",
@@ -465,7 +565,11 @@ def detect_decision_type(reasoning: str) -> str | None:
 
     # === 第三类：相对不起诉（有罪但免予起诉）===
     # 法条依据：刑诉法第177条第2款
-    if has_177_2:
+    if has_177_2 or has_173_2:
+        return "相对不起诉"
+    # 刑诉法第二百七十九条的刑事和解不起诉，常见于旧版文书，通常不援引
+    # 第一百七十三条第二款，但裁判效果与相对不起诉一致。
+    if re.search(r"(?:刑事)?和解协议", c) and re.search(r"决定对.{0,50}不起诉", c):
         return "相对不起诉"
     if any(kw in c for kw in [
         "相对不起诉",
@@ -518,12 +622,6 @@ def parse_document(filepath: str, doc_type: str = "non_prosecution") -> dict | N
     # ----- 分段（先分段，再从特定段提取元数据）-----
     sections = classify_paragraphs(body, doc_type)
 
-    # ----- 从 end 段提取日期 -----
-    date_str = extract_date_from_end(sections.get("end", ""))
-
-    # ----- 从 header 段提取省份 -----
-    province = extract_province_from_header(sections.get("header", ""))
-
     input_person = sections.get("person", "")
     # 过滤无关角色信息（如辩护人、指定辩护人）
     input_person = "\n".join(
@@ -533,6 +631,26 @@ def parse_document(filepath: str, doc_type: str = "non_prosecution") -> dict | N
     input_procedure = sections.get("procedure", "")
     input_fact = sections.get("fact", "")
     reasoning = sections.get("reasoning", "")
+
+    # ----- 从署名段提取日期，依次回退到宽松日期规则与网页元数据 -----
+    end_text = sections.get("end", "")
+    date_str = extract_date_from_end(end_text)
+    if not date_str:
+        date_str = extract_flexible_date(end_text)
+    if not date_str:
+        # 一些网页仅在首行“时间：YYYY-MM-DD”提供发布日期。
+        date_str = extract_flexible_date(raw_text)
+
+    # ----- 省份优先取文书抬头；缺失时使用办案机关所在的程序段 -----
+    province = extract_province_from_header(sections.get("header", ""))
+    if not province and input_procedure:
+        province = extract_province_from_header(input_procedure)
+    if not province:
+        # 部分旧站点只写“某市人民检察院”；将抬头、当事人和程序段合并后，
+        # cpca 或省级关键词通常可以解析出该市所属省份。
+        province = extract_province_from_header(
+            "\n".join((sections.get("header", ""), input_person, input_procedure))
+        )
     # 去除推理段末尾的签署信息（检察院名、院印、日期，可能出现任意组合）
     reasoning = re.sub(r"\s*\d{4}年\d{1,2}月\d{1,2}日\s*$", "", reasoning).strip()
     reasoning = re.sub(r"\s*[（(]院印[）)]\s*$", "", reasoning).strip()
@@ -617,8 +735,10 @@ def parse_document(filepath: str, doc_type: str = "non_prosecution") -> dict | N
         else:
             if decision is None:
                 warnings.append("unclassified_decision")
+            # 事实段可以合法引用鉴定、和解或前置法律依据；仅在其中出现明确
+            # 裁判结论时才视为分段污染，避免因普通法条引用误报。
             if input_fact and re.search(
-                r"《(?:中华人民共和国)?(?:刑法|刑事诉讼法)》|《人民检察院刑事诉讼规则》",
+                r"(?:本院(?:审查|仍然)?认为|决定对.{0,50}不起诉|提起公诉|不需要判处刑罚)",
                 input_fact,
             ):
                 warnings.append("fact_contaminated")

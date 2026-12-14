@@ -7,13 +7,13 @@ upload_to_huggingface.py
 dataset card。默认包含 test split，可附带 test_rq2 split。
 
 前置条件:
-    1. 先运行 data_process/convert_to_hf_dataset.py 生成 data/PDP-Bench
+    1. 先运行 data_process/Stage5/convert_to_hf_dataset.py 生成 data/PDP-Bench
     2. 项目根目录下需有 token.json（含 hf_token 字段）或通过 --token 参数传入
 
 Usage:
-    python data_process/upload_to_huggingface.py --repo-id your-username/PDP-Bench
-    python data_process/upload_to_huggingface.py --repo-id your-username/PDP-Bench --private
-    python data_process/upload_to_huggingface.py --repo-id your-username/PDP-Bench --token hf_xxxxx
+    python data_process/Stage5/upload_to_huggingface.py --repo-id your-username/PDP-Bench
+    python data_process/Stage5/upload_to_huggingface.py --repo-id your-username/PDP-Bench --private
+    python data_process/Stage5/upload_to_huggingface.py --repo-id your-username/PDP-Bench --token hf_xxxxx
 """
 
 import argparse
@@ -63,14 +63,15 @@ def _split_summary(dataset: DatasetDict) -> list[dict]:
 
 
 def _meta_summary(dataset: DatasetDict) -> dict:
-    """统计日期、省份、来源 URL 和法条前缀等数据卡信息。"""
+    """统计日期、省份和法条前缀等数据卡信息。"""
     dates = []
     provinces = Counter()
-    source_url_count = 0
     article_count = 0
     article_prefixes = Counter()
 
-    for split_dataset in dataset.values():
+    # test_rq2 is a subset of test, so summarize the benchmark only once.
+    summary_splits = [dataset["test"]] if "test" in dataset else dataset.values()
+    for split_dataset in summary_splits:
         for row in split_dataset:
             meta = row.get("meta") or {}
             date = meta.get("date", "")
@@ -79,9 +80,6 @@ def _meta_summary(dataset: DatasetDict) -> dict:
                 dates.append(date)
             if province:
                 provinces[province] += 1
-            if row.get("source_url"):
-                source_url_count += 1
-
             for article in row.get("relevant_articles") or []:
                 article_count += 1
                 prefix = article.split(":", 1)[0] if ":" in article else "unknown"
@@ -92,7 +90,6 @@ def _meta_summary(dataset: DatasetDict) -> dict:
         "date_max": max(dates) if dates else "",
         "province_count": len(provinces),
         "top_provinces": provinces.most_common(10),
-        "source_url_count": source_url_count,
         "article_count": article_count,
         "article_prefixes": article_prefixes,
     }
@@ -137,21 +134,26 @@ def _build_article_prefix_text(article_prefixes: Counter) -> str:
     )
 
 
-def build_dataset_card(dataset: DatasetDict) -> str:
+def build_dataset_card(dataset: DatasetDict, overview_url: str | None = None) -> str:
     """根据本地 PDP-Bench 数据集动态生成 HuggingFace dataset card。"""
     split_summary = _split_summary(dataset)
     meta = _meta_summary(dataset)
-    total_rows = sum(item["num_rows"] for item in split_summary)
+    total_rows = len(dataset["test"]) if "test" in dataset else sum(
+        item["num_rows"] for item in split_summary
+    )
     split_names = ", ".join(item["split"] for item in split_summary)
     split_table = _build_split_table(split_summary)
     top_provinces_table = _build_top_provinces_table(meta["top_provinces"])
     article_prefix_text = _build_article_prefix_text(meta["article_prefixes"])
+    overview = f"![PDP-Bench label distribution]({overview_url})\n" if overview_url else ""
 
     return f"""\
 ---
 language:
 - zh
-license: apache-2.0
+license: other
+license_name: research-only
+license_link: LICENSE
 task_categories:
 - text-classification
 tags:
@@ -168,6 +170,10 @@ size_categories:
 
 PDP-Bench 是一个中文检察机关公诉决定预测数据集，包含 {_format_int(total_rows)} 条结构化检察文书样本。当前版本包含 `{split_names}` split。
 
+当前基准覆盖 190 个规范罪名、802 个检察机关及中国大陆全部 31 个省级行政区。罪名按刑法罪名目录规范化；多罪名案件可包含多个罪名，不意味着各罪名样本均匀分布。
+
+{overview}
+
 ## 任务
 
 给定犯罪嫌疑人信息、案件程序和案件事实，模型需要预测：
@@ -179,9 +185,10 @@ PDP-Bench 是一个中文检察机关公诉决定预测数据集，包含 {_form
 
 {split_table}
 
+`test_rq2` 为 `test` 的内容完全一致的 100 条子集，每类 25 条，不是额外的独立样本。P:NP = 4:1 描述整理后基准的比例，不意味着总体无偏代表性。当前版本不发布 `source_url`。
+
 ## 数据来源与时间范围
 
-- 来源字段覆盖：{_format_int(meta["source_url_count"])}/{_format_int(total_rows)} 条样本包含 `source_url`。
 - 文书日期范围：{meta["date_min"]} 至 {meta["date_max"]}。
 - 覆盖省级地区数量：{_format_int(meta["province_count"])}。
 - 法条标注总数：{_format_int(meta["article_count"])}（{article_prefix_text}）。
@@ -202,7 +209,6 @@ PDP-Bench 是一个中文检察机关公诉决定预测数据集，包含 {_form
 | `relevant_articles` | list[string] | 相关法条，带 `cl:` / `cpl:` / `cpr:` 前缀 |
 | `decision` | string | 公诉决定类型 |
 | `raw_reasoning_and_decision` | string | 原始审查意见和决定文本 |
-| `source_url` | string | 文书来源网页 URL |
 
 ## 标签说明
 
@@ -213,9 +219,11 @@ PDP-Bench 是一个中文检察机关公诉决定预测数据集，包含 {_form
 
 ## 注意事项
 
-- 本数据集用于法律 NLP 研究与模型评测，不构成法律意见。
+- 当前版本采用 [Research-only License](LICENSE)，仅限非商业研究和教学，不构成法律意见；禁止商用、实际司法决策用途和重新识别当事人。
 - 文本来自公开检察文书并进行了结构化处理；使用时仍应注意个人信息保护和合规要求。
 - PDP-Bench 适合零样本、提示工程、上下文学习和模型评测实验。
+- 模型输入仅包含 `person_info`、`procedure` 和 `fact`；`decision`、`relevant_articles`、`raw_reasoning_and_decision` 不得作为预测输入。
+- 犯罪事实描述可能涉及令人不适的内容；法律相关内容保留用于研究，个人识别信息经过额外脱敏，但仍需避免与外部信息关联以重新识别当事人。
 """
 
 
@@ -261,7 +269,7 @@ def main() -> None:
     dataset_dir = Path(args.dataset_dir)
     if not dataset_dir.is_dir():
         logger.error(f"数据集目录不存在: {dataset_dir}")
-        logger.error("请先运行 data_process/convert_to_hf_dataset.py 生成 data/PDP-Bench")
+        logger.error("请先运行 data_process/Stage5/convert_to_hf_dataset.py 生成 data/PDP-Bench")
         return
 
     logger.info(f"加载数据集: {dataset_dir}")
@@ -274,7 +282,12 @@ def main() -> None:
     for name, split_dataset in dataset.items():
         logger.info(f"  {name}: {len(split_dataset)} 条")
 
-    dataset_card = build_dataset_card(dataset)
+    root = Path(__file__).resolve().parents[2]
+    overview_path = root / "assets/pdp_bench_overview.png"
+    license_path = root / "LICENSE.pdp-bench.md"
+    if not license_path.is_file():
+        raise FileNotFoundError("Missing PDP-Bench Research-only License")
+    dataset_card = build_dataset_card(dataset, "assets/pdp_bench_overview.png" if overview_path.is_file() else None)
 
     api = HfApi(token=token)
     api.create_repo(
@@ -284,6 +297,11 @@ def main() -> None:
         exist_ok=True,
     )
 
+    api.upload_file(path_or_fileobj=str(license_path), path_in_repo="LICENSE",
+                    repo_id=args.repo_id, repo_type="dataset")
+    if overview_path.is_file():
+        api.upload_file(path_or_fileobj=str(overview_path), path_in_repo="assets/pdp_bench_overview.png",
+                        repo_id=args.repo_id, repo_type="dataset")
     api.upload_file(
         path_or_fileobj=dataset_card.encode("utf-8"),
         path_in_repo="README.md",
@@ -308,4 +326,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

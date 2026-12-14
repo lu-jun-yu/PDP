@@ -3,7 +3,7 @@
 """
 data_process/llm_desensitize_public_sources_test.py
 
-使用 GLM-5.1 对 data/public_sources/Stage3/dataset_reviewed.json 做敏感信息脱敏，
+使用 GLM-5.1 对 data/public_sources/Stage3/dataset_refinement.json 做敏感信息脱敏，
 输出 data/public_sources/Stage4/dataset_final.json。
 
 处理范围：
@@ -722,12 +722,12 @@ def issue_log_path(output_path: Path, explicit_path: str) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="使用 GLM-5.1 对 dataset_reviewed.json 做敏感信息脱敏，输出 dataset_final.json"
+        description="使用 GLM-5.1 对 dataset_refinement.json 做敏感信息脱敏，输出 dataset_final.json"
     )
     parser.add_argument(
         "--input",
         type=str,
-        default=str(STAGE3_DIR / "dataset_reviewed.json"),
+        default=str(STAGE3_DIR / "dataset_refinement.json"),
         help="输入 JSON 文件",
     )
     parser.add_argument(
