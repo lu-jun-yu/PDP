@@ -3,9 +3,11 @@
 """
 convert_to_hf_dataset.py
 
-将 data/public_sources/Expand/06_release/dataset_final.json 转换为 HuggingFace datasets
+将筛选后的发布数据转换为 HuggingFace datasets
 Arrow 格式，保存为本地 PDP-Bench 数据集。test split 包含全部新版数据；test_rq2
 按同目录 test_rq2_ids.json 的案号顺序从 test 中选取。
+
+已完成筛选且符合发布版类别配额时使用它。其他输入请显式指定 --input-file。
 
 Usage:
     python data_process/Stage5/convert_to_hf_dataset.py
@@ -31,6 +33,11 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 logger = logging.getLogger(__name__)
+
+SOURCE_DIR = Path("data/public_sources")
+RELEASE_FILE = SOURCE_DIR / "Expand/06_release/dataset_final.json"
+STAGE4_FILE = SOURCE_DIR / "Stage4/dataset_final.json"
+RELEASE_COUNTS = {"起诉": 3160, "相对不起诉": 569, "存疑不起诉": 121, "法定不起诉": 100}
 
 FEATURES = Features(
     {
@@ -133,11 +140,8 @@ def main() -> None:
     )
     parser.add_argument(
         "--input-file",
-        default="data/public_sources/Expand/06_release/dataset_final.json",
-        help=(
-            "输入 JSON 文件 "
-            "(default: data/public_sources/Expand/06_release/dataset_final.json)"
-        ),
+        type=Path,
+        help=f"输入 JSON（默认优先 {RELEASE_FILE}，其次为已筛选的 {STAGE4_FILE}）",
     )
     parser.add_argument(
         "--output-dir",
@@ -146,7 +150,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    input_file = Path(args.input_file)
+    input_file = args.input_file or (RELEASE_FILE if RELEASE_FILE.is_file() else STAGE4_FILE)
     output_dir = Path(args.output_dir)
 
     if not input_file.is_file():
@@ -154,6 +158,13 @@ def main() -> None:
 
     logger.info(f"读取数据: {input_file}")
     records = load_json(input_file)
+    if args.input_file is None:
+        counts = Counter(row["decision"] for row in records)
+        if counts != RELEASE_COUNTS:
+            raise ValueError(
+                f"{input_file} 类别分布 {dict(counts)} 与发布版 {RELEASE_COUNTS} 不符。"
+                "请先完成筛选，或用 --input-file 指定已核实的输入文件。"
+            )
     logger.info(f"读取完成: {len(records)} 条")
 
     splits: dict[str, Dataset] = {

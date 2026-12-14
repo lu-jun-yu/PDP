@@ -73,7 +73,7 @@ if [ -z "${OPENROUTER_API_KEY:-}" ]; then
 fi
 
 # ---- 参数配置（直接在此修改） ----
-MODEL="qwen/qwen3-30b-a3b-thinking-2507"         # OpenRouter 模型标识符
+MODEL="${MODEL:-openai/gpt-5.4}"                # OpenRouter 模型标识符
 DATA_PATH="data/PDP-Bench"
 MAX_TOKENS=8192
 CONCURRENCY=20                 # 并发请求数

@@ -1,16 +1,15 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-将 Stage3 人工审核用的证据补充结果覆盖回两个 Stage2 基底，并合并输出。
+将 Stage3 人工审核用的证据补充结果覆盖回Stage2 基底，并合并输出。
 
 默认输入：
 - data/public_sources/Stage2/dataset_reviewed_merged.json
-- data/public_sources/Stage2/dataset_reviewed_merged_supplement.json
 - data/public_sources/Stage3/dataset_refinement_evidence_reviewed.json
 - data/public_sources/Stage3/dataset_reviewed.json
 
 处理规则：
-1. 依次合并两个 Stage2 基底，保持原始记录顺序。
+1. 读取 Stage2 基底（有补充文件时用 --bases 同时指定主文件和补充文件），保持原始记录顺序。
 2. 按 id 匹配证据补充结果。
 3. 将补充结果中的 fact 与 evidence 用一个换行符拼接为新的 fact。
 4. 删除独立的 evidence 和“是否已经review”字段，再用补充结果的其余字段覆盖对应基底记录。
@@ -45,7 +44,6 @@ STAGE3_DIR = PROJECT_ROOT / "data" / "public_sources" / "Stage3"
 
 DEFAULT_BASES = (
     STAGE2_DIR / "dataset_reviewed_merged.json",
-    STAGE2_DIR / "dataset_reviewed_merged_supplement.json",
 )
 DEFAULT_REFINEMENT = STAGE3_DIR / "dataset_refinement_evidence_reviewed.json"
 DEFAULT_REVIEWED = STAGE3_DIR / "dataset_reviewed.json"
@@ -85,7 +83,7 @@ def merge_base_records(
             if not case_id:
                 raise ValueError(f"{path} 第 {index + 1} 条记录缺少 id")
             if case_id in records_by_id:
-                raise ValueError(f"两个基底中存在重复 id: {record.get('id')}")
+                raise ValueError(f"基底中存在重复 id: {record.get('id')}")
             records_by_id[case_id] = dict(record)
             ordered_ids.append(case_id)
 
@@ -126,7 +124,7 @@ def apply_refinement(
 
         base_record = records_by_id.get(case_id)
         if base_record is None:
-            raise ValueError(f"证据补充记录在两个基底中均未找到: {prepared.get('id')}")
+            raise ValueError(f"证据补充记录在基底中未找到: {prepared.get('id')}")
         base_record.update(prepared)
 
     return len(seen_ids)
@@ -151,7 +149,7 @@ def apply_reviewed_suspicious_nonprosecution(
         base_record = records_by_id.get(case_id)
         if base_record is None:
             raise ValueError(
-                f"dataset_reviewed 中的存疑不起诉记录在两个基底中均未找到: {item.get('id')}"
+                f"dataset_reviewed 中的存疑不起诉记录在基底中未找到: {item.get('id')}"
             )
         base_record.update(dict(item))
 
@@ -183,7 +181,7 @@ def atomic_write_json(path: Path, records: list[dict[str, Any]]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="把 Stage3 证据补充结果覆盖回两个 Stage2 基底并合并输出"
+        description="把 Stage3 证据补充结果覆盖回Stage2 基底并合并输出"
     )
     parser.add_argument(
         "--bases",

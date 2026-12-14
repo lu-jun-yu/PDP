@@ -80,8 +80,8 @@ DEFAULT_SAVE_EVERY = 20
 DEFAULT_ATOMIC_WRITE_RETRIES = 8
 DEFAULT_ATOMIC_WRITE_RETRY_SLEEP = 0.25
 
-DEFAULT_INPUT = STAGE2_DIR / "dataset_reviewed_merged_supplement.json"
-DEFAULT_FLAGGED_OUTPUT = STAGE3_DIR / "dataset_refinement_flagged_supplement.json"
+DEFAULT_INPUT = STAGE2_DIR / "dataset_reviewed_merged.json"
+DEFAULT_FLAGGED_OUTPUT = STAGE3_DIR / "dataset_refinement_flagged.json"
 
 # 三条数据质量标准的字段名（与 LLM 输出 JSON 的键一致）
 CRITERIA = (

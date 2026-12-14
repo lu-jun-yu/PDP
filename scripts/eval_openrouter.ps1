@@ -38,7 +38,7 @@ if (-not $env:OPENROUTER_API_KEY) {
 }
 
 # ---- 参数配置 ----
-$MODEL       = "deepseek/deepseek-v4-pro"
+$MODEL       = if ($env:MODEL) { $env:MODEL } else { "openai/gpt-5.4" }
 $DATA_PATH   = "data/PDP-Bench"
 $MAX_TOKENS  = 8192
 $TEMPERATURE = 1.0

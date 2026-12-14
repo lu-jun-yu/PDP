@@ -5,7 +5,7 @@
 
 输入：
   - data/public_sources/Stage3/dataset_refinement_flagged.json
-  - data/public_sources/Stage3/dataset_refinement_flagged_supplement.json
+  - 可通过 --inputs 同时指定主文件和补充文件。
   - data/public_sources/Stage3/dataset_reviewed.json
     其中已经处理过的存疑不起诉案件用于跳过 LLM 补充。
 
@@ -53,7 +53,6 @@ STAGE3_DIR = PROJECT_ROOT / "data" / "public_sources" / "Stage3"
 
 DEFAULT_INPUTS = (
     STAGE3_DIR / "dataset_refinement_flagged.json",
-    STAGE3_DIR / "dataset_refinement_flagged_supplement.json",
 )
 DEFAULT_SKIP_REVIEWED = STAGE3_DIR / "dataset_reviewed.json"
 DEFAULT_EXAMPLE_SOURCE = STAGE2_DIR / "dataset_reviewed_merged.json"
