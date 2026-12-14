@@ -6,7 +6,7 @@ train/dapo.py
 使用 trl GRPOTrainer (DAPO loss) + vLLM 对 PDP 数据集进行强化学习训练。
 关键设置：
   - loss_type="dapo"：消除长度偏差，使用非对称裁剪
-  - temperature=1.0, top_p=1.0, top_k=None：采样策略与策略模型一致，避免分布偏移
+  - temperature=1.0, top_p=1.0, top_k=0：采样策略与策略模型一致，避免分布偏移
   - beta=0.0：不使用 KL 惩罚
   - mask_truncated_completions=True：排除被截断的生成
 
@@ -31,6 +31,7 @@ from peft import LoraConfig, TaskType
 # 训练脚本只加载自己保存的文件，跳过该检查。
 import transformers.utils.import_utils
 import transformers.trainer
+from transformers import AutoTokenizer
 _noop = lambda: None
 transformers.utils.import_utils.check_torch_load_is_safe = _noop
 transformers.trainer.check_torch_load_is_safe = _noop
@@ -54,6 +55,44 @@ def add_prompt(example, prompt_variant: str):
         prompt_variant=prompt_variant,
     )
     return example
+
+
+def filter_overlong_prompts(dataset, tokenizer, max_prompt_length: int):
+    """过滤超过 token 长度上限的 prompt，并保留原始样本顺序。"""
+    if max_prompt_length <= 0:
+        raise ValueError("--max-prompt-length 必须为正整数")
+    if len(dataset) == 0:
+        raise ValueError("训练数据集为空")
+
+    kept_indices = []
+    longest_kept = 0
+    filtered_count = 0
+    filtered_examples = []
+    for index, example in enumerate(dataset):
+        prompt_text = tokenizer.apply_chat_template(
+            example["prompt"],
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+        prompt_length = len(
+            tokenizer(prompt_text, add_special_tokens=False)["input_ids"]
+        )
+        if prompt_length > max_prompt_length:
+            filtered_count += 1
+            if len(filtered_examples) < 5:
+                filtered_examples.append((example.get("id", index), prompt_length))
+            continue
+        kept_indices.append(index)
+        longest_kept = max(longest_kept, prompt_length)
+
+    if not kept_indices:
+        raise ValueError(
+            f"所有 prompt 均超过 --max-prompt-length={max_prompt_length}，"
+            "过滤后没有可训练样本"
+        )
+    if filtered_count:
+        dataset = dataset.select(kept_indices)
+    return dataset, longest_kept, filtered_count, filtered_examples
 
 
 def resolve_split_name(dataset_dict, requested: str) -> str:
@@ -157,8 +196,8 @@ def main():
     parser.add_argument(
         "--num-iterations",
         type=int,
-        default=2,
-        help="每批 rollout 对应的优化迭代次数；默认与 GSPO 训练脚本对齐",
+        default=1,
+        help="每批 rollout 对应的优化迭代次数",
     )
     parser.add_argument(
         "--steps-per-generation",
@@ -198,9 +237,34 @@ def main():
         desc=f"Build prompts ({args.prompt_variant})",
     )
 
+    tokenizer = AutoTokenizer.from_pretrained(
+        args.model_path,
+        trust_remote_code=True,
+        use_fast=True,
+    )
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    dataset, longest_prompt_length, filtered_count, filtered_examples = (
+        filter_overlong_prompts(
+            dataset,
+            tokenizer,
+            args.max_prompt_length,
+        )
+    )
+    if filtered_count:
+        examples = ", ".join(
+            f"id={sample_id!r}: {length}"
+            for sample_id, length in filtered_examples
+        )
+        print(
+            f"[DAPO] filtered_overlong_prompts={filtered_count} "
+            f"max_prompt_length={args.max_prompt_length} examples=[{examples}]"
+        )
+
     print(
         f"[DAPO] data_path={args.data_path} split={split_name} "
         f"samples={len(dataset)} prompt_variant={args.prompt_variant} "
+        f"max_prompt_tokens={longest_prompt_length}/{args.max_prompt_length} "
         f"num_iterations={args.num_iterations} "
         f"steps_per_generation={args.steps_per_generation} "
         f"use_lora={args.use_lora}"
@@ -209,13 +273,12 @@ def main():
     # ---- 训练配置 (DAPO) ----
     config_kwargs = dict(
         output_dir=args.output_dir,
-        # 生成采样：温度 1.0，不使用 top_p/top_k，保证采样与策略分布一致
+        # 生成采样：温度 1.0，不使用 top_p/top_k；vLLM 用 0 表示禁用 top-k
         temperature=1.0,
         top_p=1.0,
-        top_k=None,
+        top_k=0,
         # 生成长度
         max_completion_length=args.max_completion_length,
-        max_prompt_length=args.max_prompt_length,
         num_generations=args.num_generations,
         # DAPO 核心参数
         loss_type="dapo",
@@ -249,6 +312,23 @@ def main():
         # DeepSpeed
         deepspeed=args.deepspeed,
     )
+
+    config_fields = set(GRPOConfig.__dataclass_fields__)
+    print(
+        "[DAPO] prompt limit enforced by dataset filtering; "
+        "max_prompt_length is not passed to GRPOConfig"
+    )
+
+    vllm_context_length = args.max_prompt_length + args.max_completion_length
+    if "vllm_max_model_length" in config_fields:
+        config_kwargs["vllm_max_model_length"] = vllm_context_length
+    elif "vllm_max_model_len" in config_fields:
+        config_kwargs["vllm_max_model_len"] = vllm_context_length
+    else:
+        print(
+            "[DAPO] TRL compatibility: vLLM context length inferred from model config"
+        )
+
     if args.steps_per_generation is not None:
         config_kwargs["steps_per_generation"] = args.steps_per_generation
 
@@ -272,6 +352,7 @@ def main():
         args=config,
         train_dataset=dataset,
         peft_config=peft_config,
+        processing_class=tokenizer,
     )
 
     trainer.train(resume_from_checkpoint=get_last_checkpoint(args.output_dir))
