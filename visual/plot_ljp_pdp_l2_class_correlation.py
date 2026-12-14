@@ -5,9 +5,7 @@ Usage:
     python visual/plot_ljp_pdp_l2_class_correlation.py
 
 Outputs:
-    paper/figures/ljp_pdp_l2_metric_correlation.png
     paper/figures/ljp_pdp_l2_metric_correlation.pdf
-    paper/figures/ljp_pdp_l2_metric_correlation.svg
 
 Each point denotes one model. The x-axis is CAIL2018 charge prediction
 Macro-F1. The three rows show PDP Level-2 class-wise F1, Precision, and
@@ -55,13 +53,13 @@ class ModelResult:
 
 
 RESULTS: tuple[ModelResult, ...] = (
-    ModelResult("GPT-5.4", "GPT", "International closed", 0.6806, 0.5396, 0.5161, 0.7921, 0.6250, 0.2462, 0.3902, 0.3019, 0.3380, 0.3021, 0.3190, 0.9182, 0.9069, 0.9125),
-    ModelResult("Gemini-3.1-Pro", "Gem", "International closed", 0.8374, 0.7216, 0.8235, 0.8317, 0.8276, 0.4478, 0.7317, 0.5556, 0.5015, 0.7000, 0.5843, 0.9646, 0.8775, 0.9190),
-    ModelResult("Claude-Opus-4.6", "Cl", "International closed", 0.7844, 0.6057, 0.7396, 0.7030, 0.7208, 0.6250, 0.2439, 0.3509, 0.4077, 0.4417, 0.4240, 0.9291, 0.9249, 0.9270),
-    ModelResult("DeepSeek-V4-Pro", "DS", "Chinese closed", 0.8097, 0.6412, 0.8852, 0.5347, 0.6667, 0.4474, 0.8293, 0.5812, 0.3282, 0.6667, 0.4399, 0.9486, 0.8154, 0.8770),
-    ModelResult("Qwen3.6-Max", "QwM", "Chinese closed", 0.8238, 0.6728, 0.7579, 0.7129, 0.7347, 0.6098, 0.6098, 0.6098, 0.3419, 0.6667, 0.4520, 0.9519, 0.8443, 0.8949),
-    ModelResult("GPT-OSS-20B", "OSS", "Open weight", 0.3042, 0.3010, 1.0000, 0.0099, 0.0196, 0.1048, 0.3171, 0.1576, 0.2982, 0.0708, 0.1145, 0.8814, 0.9454, 0.9122),
-    ModelResult("Qwen3.5-35B-A3B", "QwO", "Open weight", 0.7362, 0.5540, 0.5955, 0.5248, 0.5579, 0.5652, 0.3171, 0.4062, 0.2836, 0.5854, 0.3821, 0.9321, 0.8156, 0.8700),
+    ModelResult("GPT-5.4", "GPT", "International closed", 0.6806, 0.5280, 0.4407, 0.6446, 0.5235, 0.3951, 0.3200, 0.3536, 0.4052, 0.3040, 0.3474, 0.8756, 0.8997, 0.8875),
+    ModelResult("Gemini-3.1-Pro", "Gem", "International closed", 0.8374, 0.7310, 0.7864, 0.6694, 0.7232, 0.6204, 0.6700, 0.6442, 0.5944, 0.7083, 0.6464, 0.9439, 0.8788, 0.9102),
+    ModelResult("Claude-Opus-4.6", "Cl", "International closed", 0.7844, 0.5479, 0.5800, 0.4793, 0.5249, 0.7778, 0.2100, 0.3307, 0.4514, 0.4165, 0.4333, 0.8848, 0.9215, 0.9028),
+    ModelResult("DeepSeek-V4-Pro", "DS", "Chinese closed", 0.8097, 0.6160, 0.7333, 0.3636, 0.4862, 0.6105, 0.5800, 0.5949, 0.4234, 0.6749, 0.5203, 0.9145, 0.8161, 0.8625),
+    ModelResult("Qwen3.6-Max", "QwM", "Chinese closed", 0.8238, 0.6401, 0.6628, 0.4711, 0.5507, 0.7429, 0.5200, 0.6118, 0.4232, 0.6784, 0.5213, 0.9191, 0.8377, 0.8765),
+    ModelResult("GPT-OSS-20B", "OSS", "Open weight", 0.3042, 0.3159, 1.0000, 0.0165, 0.0325, 0.2286, 0.2400, 0.2341, 0.3645, 0.0685, 0.1154, 0.8240, 0.9481, 0.8817),
+    ModelResult("Qwen3.5-35B-A3B", "QwO", "Open weight", 0.7362, 0.4824, 0.4744, 0.3058, 0.3719, 0.7083, 0.1700, 0.2742, 0.3493, 0.5888, 0.4385, 0.8883, 0.8057, 0.8450),
 )
 
 METRIC_ROWS: tuple[tuple[str, tuple[tuple[str, Callable[[ModelResult], float]], ...]], ...] = (
@@ -194,8 +192,6 @@ def configure_matplotlib() -> None:
 def plot(
     rows: Sequence[ModelResult],
     output: Path,
-    write_pdf: bool,
-    write_svg: bool,
     show_labels: bool,
     show_legend: bool,
 ) -> None:
@@ -299,11 +295,7 @@ def plot(
     output.parent.mkdir(parents=True, exist_ok=True)
     top = 0.885 if show_legend else 0.92
     fig.subplots_adjust(left=0.07, right=0.995, bottom=0.11, top=top, hspace=0.30, wspace=0.13)
-    fig.savefig(output, bbox_inches="tight")
-    if write_pdf:
-        fig.savefig(output.with_suffix(".pdf"), bbox_inches="tight")
-    if write_svg:
-        fig.savefig(output.with_suffix(".svg"), bbox_inches="tight")
+    fig.savefig(output.with_suffix(".pdf"), bbox_inches="tight")
     plt.close(fig)
 
 
@@ -314,8 +306,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=OUT_DIR / "ljp_pdp_l2_metric_correlation.png",
-        help="Output PNG path.",
+        default=OUT_DIR / "ljp_pdp_l2_metric_correlation.pdf",
+        help="Output PDF path.",
     )
     parser.add_argument(
         "--subset",
@@ -323,8 +315,6 @@ def parse_args() -> argparse.Namespace:
         default="all",
         help="Model subset to visualize.",
     )
-    parser.add_argument("--no-pdf", action="store_true", help="Do not also write a PDF copy.")
-    parser.add_argument("--no-svg", action="store_true", help="Do not also write an SVG copy.")
     parser.add_argument("--no-legend", action="store_true", help="Hide the per-model color legend.")
     parser.add_argument("--labels", action="store_true", help="Show short model labels beside points.")
     return parser.parse_args()
@@ -336,17 +326,11 @@ def main() -> None:
     plot(
         rows,
         args.output,
-        write_pdf=not args.no_pdf,
-        write_svg=not args.no_svg,
         show_labels=args.labels,
         show_legend=not args.no_legend,
     )
 
-    print(f"Wrote {args.output}")
-    if not args.no_pdf:
-        print(f"Wrote {args.output.with_suffix('.pdf')}")
-    if not args.no_svg:
-        print(f"Wrote {args.output.with_suffix('.svg')}")
+    print(f"Wrote {args.output.with_suffix('.pdf')}")
 
     xs = [row.cail_macro_f1 for row in rows]
     for metric_name, class_getters in METRIC_ROWS:
