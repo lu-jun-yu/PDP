@@ -87,7 +87,6 @@ Higher training rewards did not consistently translate into better test performa
 |-- eval/             # vLLM / OpenRouter evaluation and metrics
 |-- scripts/          # RQ1/RQ2/RQ3 batch scripts
 |-- train/            # DAPO and GSPO training and rewards
-|-- visual/           # Figure generation scripts
 |-- prompt_template.py
 |-- requirements.txt
 |-- README.md
@@ -227,14 +226,3 @@ DATA_PATH=data/PDP-Bench SPLIT=test NUM_REPEATS=8 ALGORITHM=GSPO bash scripts/ev
 - `one_shot`: adds a single DNP demonstration
 
 Most evaluation and training scripts support `--prompt-variant`.
-
-## Figures
-
-These scripts require local data and experiment outputs. The rendered figures are available in `assets/`.
-
-```bash
-python visual/plot_pdp_bench_overview.py
-python visual/plot_ljp_pdp_l2_class_correlation.py
-python visual/plot_rq3_class_prior_intervention.py
-python visual/plot_rq3_reward_curves.py
-```

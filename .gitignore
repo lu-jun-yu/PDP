@@ -13,3 +13,6 @@ Rebuttal/
 Expand/
 data_process/Stage1
 visualize/
+*.bak
+.vscode/
+.env

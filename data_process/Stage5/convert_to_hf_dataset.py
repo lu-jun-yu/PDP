@@ -5,14 +5,13 @@ convert_to_hf_dataset.py
 
 将 data/public_sources/Expand/06_release/dataset_final.json 转换为 HuggingFace datasets
 Arrow 格式，保存为本地 PDP-Bench 数据集。test split 包含全部新版数据；test_rq2
-沿用旧版 PDP-Bench 的 test_rq2 ID 集合与顺序，但记录内容取自新版 test。
+按同目录 test_rq2_ids.json 的案号顺序从 test 中选取。
 
 Usage:
     python data_process/Stage5/convert_to_hf_dataset.py
     python data_process/Stage5/convert_to_hf_dataset.py \
         --input-file data/public_sources/Expand/06_release/dataset_final.json \
-        --output-dir data/PDP-Bench \
-        --old-dataset-dir data/PDP-Bench_v1
+        --output-dir data/PDP-Bench
 """
 
 import argparse
@@ -80,21 +79,19 @@ def load_json(input_file: Path) -> list[dict]:
 
 
 def normalize_case_id(value: object) -> str:
-    """统一案号括号表示，供新旧数据匹配。"""
+    """统一案号括号表示，用于匹配固定案号。"""
     return str(value or "").replace("〔", "[").replace("〕", "]").strip()
 
 
-def restore_test_rq2(
-    records: list[dict],
-    old_dataset_dir: Path,
-) -> list[dict]:
-    """按旧 test_rq2 的 ID 与顺序，从新版 test 记录中重建该 split。"""
-    if not old_dataset_dir.is_dir():
-        raise FileNotFoundError(f"旧版 HuggingFace 数据集不存在: {old_dataset_dir}")
-
-    old_dataset = DatasetDict.load_from_disk(str(old_dataset_dir))
-    if "test_rq2" not in old_dataset:
-        raise ValueError(f"旧版数据集不包含 test_rq2 split: {old_dataset_dir}")
+def restore_test_rq2(records: list[dict]) -> list[dict]:
+    """按固定案号顺序从 test 中选取四类各 25 条记录。"""
+    ids_file = Path(__file__).with_name("test_rq2_ids.json")
+    ids = json.loads(ids_file.read_text(encoding="utf-8"))
+    if not isinstance(ids, list) or len(ids) != 100 or not all(isinstance(i, str) for i in ids):
+        raise ValueError(f"{ids_file} 应包含 100 个案号字符串")
+    ids = [normalize_case_id(i) for i in ids]
+    if not all(ids) or len(set(ids)) != len(ids):
+        raise ValueError(f"{ids_file} 存在空案号或重复案号")
 
     records_by_id: dict[str, dict] = {}
     for index, record in enumerate(records):
@@ -105,30 +102,14 @@ def restore_test_rq2(
             raise ValueError(f"新版 test 存在重复 id: {record.get('id')}")
         records_by_id[case_id] = record
 
-    old_ids: list[str] = []
-    seen_old_ids: set[str] = set()
-    for index, old_id in enumerate(old_dataset["test_rq2"]["id"]):
-        case_id = normalize_case_id(old_id)
-        if not case_id:
-            raise ValueError(f"旧版 test_rq2 第 {index + 1} 条记录缺少 id")
-        if case_id in seen_old_ids:
-            raise ValueError(f"旧版 test_rq2 存在重复 id: {old_id}")
-        seen_old_ids.add(case_id)
-        old_ids.append(case_id)
-
-    missing_ids = [case_id for case_id in old_ids if case_id not in records_by_id]
+    missing_ids = [case_id for case_id in ids if case_id not in records_by_id]
     if missing_ids:
-        preview = ", ".join(missing_ids[:10])
-        raise ValueError(
-            f"旧版 test_rq2 有 {len(missing_ids)} 个 id 无法在新版 test 中找到: {preview}"
-        )
+        raise ValueError(f"test 缺少 {len(missing_ids)} 个 test_rq2 案号: {missing_ids[:10]}")
 
-    restored = [records_by_id[case_id] for case_id in old_ids]
-    logger.info(
-        "按旧版 test_rq2 ID 从新版 test 重建完成: %s (%d 条)",
-        old_dataset_dir,
-        len(restored),
-    )
+    restored = [records_by_id[case_id] for case_id in ids]
+    counts = Counter(row["decision"] for row in restored)
+    if sorted(counts.values()) != [25, 25, 25, 25]:
+        raise ValueError(f"test_rq2 应为四类各 25 条，实际为 {counts}")
     return restored
 
 
@@ -179,7 +160,7 @@ def main() -> None:
         "test": Dataset.from_list(records, features=FEATURES),
     }
 
-    rq2_records = restore_test_rq2(records, Path(args.old_dataset_dir))
+    rq2_records = restore_test_rq2(records)
     splits["test_rq2"] = Dataset.from_list(rq2_records, features=FEATURES)
 
     dataset_dict = DatasetDict(splits)

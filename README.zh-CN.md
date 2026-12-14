@@ -87,7 +87,6 @@ Qwen3-8B 未训练时的 L2 Macro-F1 为 0.3956。使用均衡训练集时，DAP
 |-- eval/             # vLLM / OpenRouter 评测与指标计算
 |-- scripts/          # RQ1/RQ2/RQ3 批量脚本
 |-- train/            # DAPO 和 GSPO 训练与奖励函数
-|-- visual/           # 图表生成脚本
 |-- prompt_template.py
 |-- requirements.txt
 |-- README.md
@@ -227,14 +226,3 @@ DATA_PATH=data/PDP-Bench SPLIT=test NUM_REPEATS=8 ALGORITHM=GSPO bash scripts/ev
 - `one_shot`：加入一个相对不起诉（DNP）示例
 
 评测和训练脚本通常支持 `--prompt-variant`。
-
-## 图表
-
-绘图脚本依赖本地数据和实验输出，已生成的图片见 `assets/`。
-
-```bash
-python visual/plot_pdp_bench_overview.py
-python visual/plot_ljp_pdp_l2_class_correlation.py
-python visual/plot_rq3_class_prior_intervention.py
-python visual/plot_rq3_reward_curves.py
-```
