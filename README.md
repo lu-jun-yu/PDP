@@ -8,9 +8,9 @@ English | [中文](README.zh-CN.md)
 
 ## Overview
 
-Criminal Legal Judgment Prediction (LJP) usually operates on cases that have already entered trial, predicting charges, law articles, and prison terms. Before trial, however, the procuratorate has already decided which cases should be prosecuted and which should be diverted through non-prosecution decisions due to insufficient evidence, legally excluded liability, or guilt without punishment. Trial-stage LJP therefore misses three core criminal-liability outcomes.
+Conventional Legal Judgment Prediction (LJP) predicts charges, applicable law articles, and sentences from cases that reach trial. It misses cases that end in non-prosecution.
 
-To fill this gap, this project proposes **Prosecution Decision Prediction (PDP)**, moving the evaluation anchor to prosecutorial review. Given suspect information, procedural information, and factual information, a model predicts one of four prosecutorial decisions. PDP is not merely an earlier-stage classification task: it evaluates evidence evaluation, legal subsumption, and value-based discretion.
+**Prosecution Decision Prediction (PDP)** asks which decision the procuratorate recorded at the review stage, given information about the suspect, the procedure, and the facts. These decisions involve evidence evaluation, legal subsumption, and value-based discretion.
 
 Four labels:
 
@@ -28,9 +28,20 @@ PDP-Bench contains **3,950** curated Chinese prosecutorial decisions dated **201
 
 `test_rq2` is an exact subset of `test`, not 100 additional cases. The 4:1 P:NP ratio describes the curated benchmark, not an unbiased population sample. Only `person_info`, `procedure`, and `fact` are model inputs; labels, cited articles, and original reasoning must not be supplied as input.
 
-The current release is governed by the [Research-only License](LICENSE.pdp-bench.md). It is restricted to non-commercial research and education, not operational legal decision-making or identification of case subjects.
+PDP-Bench is currently private. We will release the dataset upon paper acceptance under the [Research-only License](LICENSE.pdp-bench.md) for non-commercial research and education. Operational legal decision-making and attempts to identify individuals are prohibited.
 
 ![PDP-Bench overview](assets/pdp_bench_overview.png)
+
+**Detailed dataset statistics**
+
+- [Charge distribution](assets/charge_distribution.csv): Counts and percentages for all 190 normalized charges, based on 4,104 charge occurrences. A case counts once per applicable charge.
+- [Procuratorate distribution](assets/procuratorate_distribution.csv): Counts and percentages for all 802 issuing procuratorates, based on 3,950 cases.
+
+## Dataset Construction
+
+We collect and deduplicate public prosecutorial documents, compare rule-based and LLM extractions, and send discrepancies for human review. Legal experts review cases flagged by GLM-5.1 for evidence-list formatting, factual neutrality, or decision leakage. After de-identification, we manually checked 100 cases per class and found no violations of these criteria in the 400 reviewed cases.
+
+![Five stages of PDP-Bench construction](assets/Dataset_Construction.png)
 
 ## Research Questions
 
@@ -44,31 +55,38 @@ Experiments report `Macro-F1`, `Micro-F1`, and class-level F1 at two granulariti
 
 ## Experimental Results
 
-### LJP-PDP Gap
+### RQ1: LJP and PDP Performance
 
 ![LJP-PDP metric correlation](assets/ljp_pdp_l2_metric_correlation.png)
 
-PDP-Bench exposes liability boundaries that trial-stage LJP does not fully cover, especially on `SNP` and `DNP`.
+Across seven models, the best class-level F1 scores were lowest for statutory and discretionary non-prosecution (`SNP` and `DNP`).
+
+### RQ2: Enhancing PDP
+
+Adding one `DNP` example improved both DNP F1 and L2 Macro-F1 over the baseline for all five models. Gains from reasoning budgets, legal-domain specialization, and prompt augmentation varied across models and classes.
 
 ### RQ3 Class-Prior Intervention
 
 ![RQ3 class-prior intervention](assets/rq3_class_prior_intervention.png)
 
+On Qwen3-8B, balanced training yielded L2 Macro-F1 of 0.4541 with DAPO and 0.3358 with GSPO, compared with 0.3956 without training. Raising the target class share from 40% to 55% reduced L2 Macro-F1 for all three non-prosecution classes under both algorithms.
+
 ### DAPO and GSPO Reward Curves
 
 ![RQ3 reward curves](assets/rq3_reward_curves.png)
 
-The reward curves show DAPO and GSPO training dynamics. The training runs have not changed, so these curves do not need evaluation-set updates.
+Higher training rewards did not consistently translate into better test performance. Increasing the target class share generally raised recall at the expense of precision.
 
 ## Repository Layout
 
 ```text
 .
-|-- assets/           # README figures
+|-- assets/           # Figures and aggregate distribution tables
 |-- configs/          # DeepSpeed configs
+|-- data_process/     # Dataset construction and sampling
 |-- eval/             # vLLM / OpenRouter evaluation and metrics
 |-- scripts/          # RQ1/RQ2/RQ3 batch scripts
-|-- train/            # DAPO training and reward function
+|-- train/            # DAPO and GSPO training and rewards
 |-- visual/           # Figure generation scripts
 |-- prompt_template.py
 |-- requirements.txt
@@ -102,16 +120,14 @@ $env:OPENROUTER_API_KEY = "sk-or-v1-..."
 
 ## Data Layout
 
-Evaluation scripts expect local HuggingFace `DatasetDict` directories:
+The examples below use local Hugging Face `DatasetDict` directories:
 
-- `data/PDP-Bench`: current benchmark, with `test` and `test_rq2` splits
-- `data/pdp2k_rq3`: RQ3 training data with class-prior intervention splits
+- `data/PDP-Bench`: evaluation splits `test` and `test_rq2`.
+- `data/pdp2k_rq3`: a separate RQ3 training pool from a licensed database. The training records cannot be redistributed.
 
-Common RQ3 splits:
+The paper uses seven training splits:
 
-- `natural`
-- `balanced`
-- `P-40`, `P-55`
+- `balanced` (25% per class)
 - `DNP-40`, `DNP-55`
 - `SNP-40`, `SNP-55`
 - `IENP-40`, `IENP-55`
@@ -139,17 +155,19 @@ Common options:
 
 ### OpenRouter
 
+This example evaluates the full `test` split and incurs API charges.
+
 ```bash
 python eval/evaluate_openrouter.py \
-  --model qwen/qwen3.6-max-preview \
+  --model openai/gpt-5.4 \
   --data-path data/PDP-Bench \
-  --split test \
+  --max-tokens 8192 \
   --output-dir results/RQ1 \
   --prompt-variant original \
   --reasoning-effort auto
 ```
 
-Batch scripts:
+Before running batch scripts, check their model IDs, dataset paths, and repeat counts. The main experiments use one inference per case for RQ1 and eight for RQ2 and RQ3.
 
 ```powershell
 .\scripts\eval_RQ1.ps1
@@ -163,13 +181,15 @@ bash scripts/eval_vllm.sh
 
 ### Recompute Metrics
 
+Replace `<run-directory>` with the run subdirectory containing `details_*.json`.
+
 ```bash
-python eval/metrics.py results/RQ1
+python eval/metrics.py "results/RQ1/<run-directory>"
 ```
 
 The evaluation output usually includes `details_*.json` and `metrics.md`.
 
-## DAPO Training
+## RQ3: DAPO and GSPO Training
 
 Smoke test:
 
@@ -182,35 +202,20 @@ python train/dapo.py \
   --max-samples 32
 ```
 
-Multi-GPU / DeepSpeed:
+Both training scripts specify `--include localhost:0,1` for DeepSpeed. Use these examples only if GPUs 0 and 1 are allocated to you, or change that argument to match your allocation. Replace `balanced` with one or more split names, such as `DNP-40 DNP-55`, to train other groups.
 
 ```bash
-bash scripts/train_RQ3_dapo.sh
+MODEL_PATH=models/Qwen3-8B DATA_PATH=data/pdp2k_rq3 BATCH_SIZE=8 GRAD_ACCUM=64 \
+  NUM_ITERATIONS=1 bash scripts/train_RQ3_dapo.sh balanced
+MODEL_PATH=models/Qwen3-8B DATA_PATH=data/pdp2k_rq3 BATCH_SIZE=8 GRAD_ACCUM=64 \
+  NUM_ITERATIONS=2 bash scripts/train_RQ3_gspo.sh balanced
 ```
 
-Selected groups:
+Evaluate the corresponding checkpoints on PDP-Bench:
 
 ```bash
-bash scripts/train_RQ3_dapo.sh DNP-40 DNP-55
-```
-
-Common environment variables:
-
-```bash
-MODEL_PATH=models/Qwen3-8B \
-DATA_PATH=data/pdp2k_rq3 \
-OUTPUT_ROOT=results/RQ3_DAPO \
-NUM_GPUS=2 \
-VLLM_TP=2 \
-BATCH_SIZE=8 \
-GRAD_ACCUM=64 \
-bash scripts/train_RQ3_dapo.sh balanced
-```
-
-Evaluate RQ3 checkpoints:
-
-```bash
-bash scripts/eval_RQ3.sh
+DATA_PATH=data/PDP-Bench SPLIT=test NUM_REPEATS=8 ALGORITHM=DAPO bash scripts/eval_RQ3.sh balanced
+DATA_PATH=data/PDP-Bench SPLIT=test NUM_REPEATS=8 ALGORITHM=GSPO bash scripts/eval_RQ3.sh balanced
 ```
 
 ## Prompts
@@ -219,11 +224,13 @@ bash scripts/eval_RQ3.sh
 
 - `original`: baseline instruction
 - `definitions`: adds definitions of the four decisions
-- `one_shot`: adds one input-output example
+- `one_shot`: adds a single DNP demonstration
 
 Most evaluation and training scripts support `--prompt-variant`.
 
 ## Figures
+
+These scripts require local data and experiment outputs. The rendered figures are available in `assets/`.
 
 ```bash
 python visual/plot_pdp_bench_overview.py

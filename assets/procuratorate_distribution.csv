@@ -1,0 +1,803 @@
+rank,procuratorate,count,percent
+1,"Shanxi Jincheng City Qinshui County People's Procuratorate",351,8.89
+2,"Kunming City Jinning District People's Procuratorate",337,8.53
+3,"Inner Mongolia Ordos City Etuoke Banner People's Procuratorate",307,7.77
+4,"Inner Mongolia Ordos City Zhungeer Banner People's Procuratorate",250,6.33
+5,"Guangdong Dongguan City People's Procuratorate",210,5.32
+6,"Guangxi Hechi City Dahua Yao Autonomous County People's Procuratorate",130,3.29
+7,"Inner Mongolia Baotou City Qingshan District People's Procuratorate",115,2.91
+8,"Inner Mongolia Ordos City Kangbashi District People's Procuratorate",87,2.20
+9,"Inner Mongolia Baotou City Shiguai District People's Procuratorate",69,1.75
+10,"Inner Mongolia Wuhai City Haibowan District People's Procuratorate",62,1.57
+11,"Inner Mongolia Baotou City Guyang County People's Procuratorate",44,1.11
+12,"Shaanxi Yan'an City Huangling County People's Procuratorate",43,1.09
+13,"Shaanxi Hanzhong City Hantai District People's Procuratorate",33,0.84
+14,"Jiangxi Ganzhou City Shangyou County People's Procuratorate",29,0.73
+15,"Inner Mongolia Ordos City People's Procuratorate",29,0.73
+16,"Yunnan Nujiang Lisu Autonomous Prefecture Fugong County People's Procuratorate",28,0.71
+17,"Subei County People's Procuratorate",26,0.66
+18,"Jilin Changchun City Jiutai District People's Procuratorate",22,0.56
+19,"Shanxi Shuozhou City People's Procuratorate",22,0.56
+20,"Shaanxi Yan'an City Yanchuan County People's Procuratorate",20,0.51
+21,"Gansu Linxia Hui Autonomous Prefecture Yongjing County People's Procuratorate",20,0.51
+22,"Beijing Fangshan District People's Procuratorate",19,0.48
+23,"Beijing Chaoyang District People's Procuratorate",18,0.46
+24,"Inner Mongolia Wuhai City Hainan District People's Procuratorate",18,0.46
+25,"Beijing Mentougou District People's Procuratorate",17,0.43
+26,"Shaanxi Weinan City Baishui County People's Procuratorate",17,0.43
+27,"Inner Mongolia Wuhai City Wuda District People's Procuratorate",16,0.41
+28,"Guangxi Baise City Debao County People's Procuratorate",14,0.35
+29,"Shaanxi Yan'an City Ganquan County People's Procuratorate",13,0.33
+30,"Shaanxi Ankang City Shiquan County People's Procuratorate",13,0.33
+31,"Shaanxi Yan'an City Huanglong County People's Procuratorate",13,0.33
+32,"Beijing Xicheng District People's Procuratorate",12,0.30
+33,"Tianjin Jinghai District People's Procuratorate",12,0.30
+34,"Baotou Rare Earth High-tech Industrial Development Zone People's Procuratorate",11,0.28
+35,"Anhui Chuzhou City Tianchang City People's Procuratorate",11,0.28
+36,"Tianjin Hebei District People's Procuratorate",11,0.28
+37,"Xinjiang Production and Construction Corps Tumushuke Reclamation Area People's Procuratorate",10,0.25
+38,"Shanxi Jincheng City People's Procuratorate",10,0.25
+39,"Guangdong Shantou City Jinping District People's Procuratorate",10,0.25
+40,"Tianjin Nankai District People's Procuratorate",10,0.25
+41,"Tianjin Wuqing District People's Procuratorate",10,0.25
+42,"Tianjin Xiqing District People's Procuratorate",10,0.25
+43,"Fujian Putian City Hanjiang District People's Procuratorate",10,0.25
+44,"Xinjiang Yili Kazakh Autonomous Prefecture Huocheng County People's Procuratorate",10,0.25
+45,"Hebei Tangshan City Fengrun District People's Procuratorate",9,0.23
+46,"Beijing Shunyi District People's Procuratorate",9,0.23
+47,"Shanxi Xinzhou City Baode County People's Procuratorate",9,0.23
+48,"Inner Mongolia Tongliao City Kailu County People's Procuratorate",9,0.23
+49,"Sichuan Liangshan Yi Autonomous Prefecture Zhaojue County People's Procuratorate",9,0.23
+50,"Guangdong Shantou City People's Procuratorate",9,0.23
+51,"Xinjiang Yili Kazakh Autonomous Prefecture Tekesi County People's Procuratorate",9,0.23
+52,"Beijing Fengtai District People's Procuratorate",8,0.20
+53,"Beijing Haidian District People's Procuratorate",8,0.20
+54,"Shaanxi Yulin City Wubu County People's Procuratorate",8,0.20
+55,"Guangxi Chongzuo City Tiandeng County People's Procuratorate",8,0.20
+56,"Tianjin Jinnan District People's Procuratorate",8,0.20
+57,"Tianjin Beichen District People's Procuratorate",8,0.20
+58,"Chongqing Qijiang District People's Procuratorate",8,0.20
+59,"Guangxi Yulin City Yuzhou District People's Procuratorate",8,0.20
+60,"Gansu Qilianshan Forestry District People's Procuratorate",8,0.20
+61,"Shanxi Jinzhong City Heshun County People's Procuratorate",7,0.18
+62,"Kuche City People's Procuratorate",7,0.18
+63,"Guangxi Guilin City Xiangshan District People's Procuratorate",7,0.18
+64,"Shanghai Huangpu District People's Procuratorate",7,0.18
+65,"Tianjin Ninghe District People's Procuratorate",7,0.18
+66,"Xiaolongshan Forestry District People's Procuratorate",7,0.18
+67,"Shanxi Shuozhou City Youyu County People's Procuratorate",6,0.15
+68,"Sichuan Liangshan Yi Autonomous Prefecture Ningnan County People's Procuratorate",6,0.15
+69,"Guizhou Qianxinan Bouyei and Miao Autonomous Prefecture Anlong County People's Procuratorate",6,0.15
+70,"Shaanxi Yulin City Fugu County People's Procuratorate",6,0.15
+71,"Sichuan Liangshan Yi Autonomous Prefecture Dechang County People's Procuratorate",6,0.15
+72,"Yunnan Chuxiong Yi Autonomous Prefecture Chuxiong City People's Procuratorate",6,0.15
+73,"Shaanxi Xianyang City Wugong County People's Procuratorate",6,0.15
+74,"Guangdong Yangjiang City Jiangcheng District People's Procuratorate",6,0.15
+75,"Shanghai Qingpu District People's Procuratorate",6,0.15
+76,"Shaanxi Shangluo City Luonan County People's Procuratorate",6,0.15
+77,"Chongqing Shapingba District People's Procuratorate",6,0.15
+78,"Chongqing Bishan District People's Procuratorate",6,0.15
+79,"Jiangsu Yancheng City People's Procuratorate",6,0.15
+80,"Yunnan Yuxi City Tonghai County People's Procuratorate",6,0.15
+81,"Gansu Dingxi City Tongwei County People's Procuratorate",6,0.15
+82,"Ningxia Yinchuan City Xingqing District People's Procuratorate",6,0.15
+83,"Heilongjiang Heihe City Sunwu County People's Procuratorate",6,0.15
+84,"Guizhou Qianxinan Bouyei and Miao Autonomous Prefecture Xingyi City People's Procuratorate",5,0.13
+85,"Xinjiang Yili Kazakh Autonomous Prefecture Yining City People's Procuratorate",5,0.13
+86,"Shaanxi Baoji City Feng County People's Procuratorate",5,0.13
+87,"Guangdong Meizhou City Wuhua County People's Procuratorate",5,0.13
+88,"Guangdong Shantou City Nanao County People's Procuratorate",5,0.13
+89,"Shaanxi Tongchuan City Yintai District People's Procuratorate",5,0.13
+90,"Shaanxi Yan'an City Ansai District People's Procuratorate",5,0.13
+91,"Shaanxi Shangluo City Shanyang County People's Procuratorate",5,0.13
+92,"Guizhou Guiyang City Kaiyang County People's Procuratorate",5,0.13
+93,"Guangdong Yangjiang City Yangchun City People's Procuratorate",5,0.13
+94,"Tianjin Jizhou District People's Procuratorate",5,0.13
+95,"Anhui Chuzhou City Langya District People's Procuratorate",5,0.13
+96,"Sichuan Zigong City Rong County People's Procuratorate",5,0.13
+97,"Ningxia Yinchuan City Helan County People's Procuratorate",5,0.13
+98,"Hubei Jingzhou City Shishou City People's Procuratorate",5,0.13
+99,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Jinping County People's Procuratorate",5,0.13
+100,"Sichuan Liangshan Yi Autonomous Prefecture Leibo County People's Procuratorate",5,0.13
+101,"Heilongjiang Heihe City Aihui District People's Procuratorate",5,0.13
+102,"Heilongjiang Heihe City Xunke County People's Procuratorate",5,0.13
+103,"Anhui Fuyang City Yingdong District People's Procuratorate",4,0.10
+104,"Guangdong Yangjiang City Yangdong District People's Procuratorate",4,0.10
+105,"Qinghai Haibei Tibetan Autonomous Prefecture Gangcha County People's Procuratorate",4,0.10
+106,"Jiangsu Suqian City Suyu District People's Procuratorate",4,0.10
+107,"Shanxi Shuozhou City Shanyin County People's Procuratorate",4,0.10
+108,"Gansu Longnan City Cheng County People's Procuratorate",4,0.10
+109,"Shanxi Jinzhong City Xiyang County People's Procuratorate",4,0.10
+110,"Xinjiang Yili Kazakh Autonomous Prefecture Zhaosu County People's Procuratorate",4,0.10
+111,"Yunnan Nujiang Lisu Autonomous Prefecture Lushui City People's Procuratorate",4,0.10
+112,"Tianjin Dongli District People's Procuratorate",4,0.10
+113,"Tianjin Hexi District People's Procuratorate",4,0.10
+114,"Hebei Baoding City Qingyuan District People's Procuratorate",4,0.10
+115,"Chongqing Fuling District People's Procuratorate",4,0.10
+116,"Chongqing Tongliang District People's Procuratorate",4,0.10
+117,"Gansu Bailongjiang Forestry District People's Procuratorate",4,0.10
+118,"Hunan Yiyang City Nan County People's Procuratorate",4,0.10
+119,"Ningxia Shizuishan City Dawukou District People's Procuratorate",4,0.10
+120,"Guangdong Guangzhou City Conghua District People's Procuratorate",4,0.10
+121,"Guangdong Guangzhou City Huangpu District People's Procuratorate",4,0.10
+122,"Guangxi Wuzhou City Teng County People's Procuratorate",4,0.10
+123,"Sichuan Liangshan Yi Autonomous Prefecture Yuexi County People's Procuratorate",4,0.10
+124,"Liaoning Dalian City Zhanghai County People's Procuratorate",4,0.10
+125,"Heilongjiang Jixi City Hulin City People's Procuratorate",4,0.10
+126,"Inner Mongolia Wulanchabu City Liangcheng County People's Procuratorate",4,0.10
+127,"Gansu Linxia Hui Autonomous Prefecture Linxia City People's Procuratorate",4,0.10
+128,"Shaanxi Xianyang City Sanyuan County People's Procuratorate",3,0.08
+129,"Hainan Sanya City People's Procuratorate",3,0.08
+130,"Guizhou Qiannan Bouyei and Miao Autonomous Prefecture Sandou Sui Autonomous County People's Procuratorate",3,0.08
+131,"Dongguan No. 2 Municipal District People's Procuratorate",3,0.08
+132,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Danzhai County People's Procuratorate",3,0.08
+133,"Guangdong Yunfu City Yuncheng District People's Procuratorate",3,0.08
+134,"Chongqing Yunyang County People's Procuratorate",3,0.08
+135,"Qinghai Haidong City Huzhutuzu Autonomous County People's Procuratorate",3,0.08
+136,"Shanxi Xinzhou City Wuzhai County People's Procuratorate",3,0.08
+137,"Beijing Daxing District People's Procuratorate",3,0.08
+138,"Beijing Pinggu District People's Procuratorate",3,0.08
+139,"Beijing Yanqing District People's Procuratorate",3,0.08
+140,"Beijing Huairou District People's Procuratorate",3,0.08
+141,"Beijing Tongzhou District People's Procuratorate",3,0.08
+142,"Shaanxi Xianyang City Xingping City People's Procuratorate",3,0.08
+143,"Xinjiang Production and Construction Corps Yeergaiti Reclamation Area People's Procuratorate",3,0.08
+144,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Kaili City People's Procuratorate",3,0.08
+145,"Anhui Hefei City Baohe District People's Procuratorate",3,0.08
+146,"Heilongjiang Harbin City Shuangcheng District People's Procuratorate",3,0.08
+147,"Hebei Tangshan City Fengnan District People's Procuratorate",3,0.08
+148,"Jilin Siping City Tiexi District People's Procuratorate",3,0.08
+149,"Shanxi Jincheng City Cheng District People's Procuratorate",3,0.08
+150,"Shanxi Datong City Tianzhen County People's Procuratorate",3,0.08
+151,"Xinjiang Yili Kazakh Autonomous Prefecture Gongliu County People's Procuratorate",3,0.08
+152,"Yunnan Dehong Dai and Jingpo Autonomous Prefecture People's Procuratorate",3,0.08
+153,"Sichuan Chengdu City People's Procuratorate",3,0.08
+154,"Xinjiang Yili Kazakh Autonomous Prefecture Xinyuan County People's Procuratorate",3,0.08
+155,"Yunnan Baoshan City Changning County People's Procuratorate",3,0.08
+156,"Shanxi Shuozhou City Shuocheng District People's Procuratorate",3,0.08
+157,"Sichuan Liangshan Yi Autonomous Prefecture Muli Tibetan Autonomous County People's Procuratorate",3,0.08
+158,"Shaanxi Xi'an City Weiyang District People's Procuratorate",3,0.08
+159,"Guangxi Liuzhou City Liucheng County People's Procuratorate",3,0.08
+160,"Guangdong Shantou City Longhu District People's Procuratorate",3,0.08
+161,"Yunnan Pu'er City Jiangcheng Hani and Yi Autonomous County People's Procuratorate",3,0.08
+162,"Second Branch of the Tianjin People's Procuratorate",3,0.08
+163,"Tianjin Baodi District People's Procuratorate",3,0.08
+164,"Tianjin Binhai New Area People's Procuratorate",3,0.08
+165,"Qingxin District People's Procuratorate, Qingyuan, Guangdong",3,0.08
+166,"Shaanxi Xianyang City Weicheng District People's Procuratorate",3,0.08
+167,"Henan Luohe City Yancheng District People's Procuratorate",3,0.08
+168,"Heilongjiang Mudanjiang City Aimin District People's Procuratorate",3,0.08
+169,"Heilongjiang Mudanjiang City Xi'an District People's Procuratorate",3,0.08
+170,"Guizhou Qiannan Bouyei and Miao Autonomous Prefecture Dushan County People's Procuratorate",3,0.08
+171,"Guangdong Zhuhai City Jinwan District People's Procuratorate",3,0.08
+172,"Guizhou Qiannan Bouyei and Miao Autonomous Prefecture Wengan County People's Procuratorate",3,0.08
+173,"Shaanxi Xianyang City Qindou District People's Procuratorate",3,0.08
+174,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Sansui County People's Procuratorate",3,0.08
+175,"Guangdong Diyi Prefecture People's Procuratorate",3,0.08
+176,"Guangdong Dier Prefecture People's Procuratorate",3,0.08
+177,"Guizhou Bijie City Nayong County People's Procuratorate",3,0.08
+178,"Guangdong Meizhou City Jiaoling County People's Procuratorate",3,0.08
+179,"Fujian Fuzhou City Fuqing City People's Procuratorate",3,0.08
+180,"Hunan Hengyang City Changning City People's Procuratorate",3,0.08
+181,"Jilin Liaoyuan City Xi'an District People's Procuratorate",3,0.08
+182,"Guangxi Baise City Napo County People's Procuratorate",3,0.08
+183,"Qinghai Haixi Mongol and Tibetan Autonomous Prefecture Doulan County People's Procuratorate",3,0.08
+184,"Hubei Qianjiang City People's Procuratorate",3,0.08
+185,"Sichuan Liangshan Yi Autonomous Prefecture Jinyang County People's Procuratorate",3,0.08
+186,"Anhui Wuhu City Jinghu District People's Procuratorate",3,0.08
+187,"Xinjiang Kezileisu Kyrgyz Autonomous Prefecture Atushi City People's Procuratorate",3,0.08
+188,"Fujian Xiamen City Jimei District People's Procuratorate",3,0.08
+189,"Xinjiang Yili Kazakh Autonomous Prefecture Horgos City People's Procuratorate",3,0.08
+190,"Heilongjiang Jixi City Jidong County People's Procuratorate",3,0.08
+191,"Shanxi Changzhi City Licheng County People's Procuratorate",3,0.08
+192,"Heilongjiang Mudanjiang City Dongning City People's Procuratorate",3,0.08
+193,"Heilongjiang Yichun City Jiayin County People's Procuratorate",3,0.08
+194,"Heilongjiang Mudanjiang City Ningan City People's Procuratorate",3,0.08
+195,"Heilongjiang Suihua City Anda City People's Procuratorate",3,0.08
+196,"Heilongjiang Mudanjiang City Linkou County People's Procuratorate",3,0.08
+197,"Heilongjiang Daqing City Lindian County People's Procuratorate",3,0.08
+198,"Heilongjiang Mudanjiang City Suifenhe City People's Procuratorate",3,0.08
+199,"Yunnan Baoshan City Longling County People's Procuratorate",3,0.08
+200,"Guangdong Yunfu City Yunan District People's Procuratorate",3,0.08
+201,"Xinjiang Yili Kazakh Autonomous Prefecture Yining County People's Procuratorate",3,0.08
+202,"Yunnan Qujing City Huize County People's Procuratorate",3,0.08
+203,"Guizhou Liupanshui City Liuzhite District People's Procuratorate",3,0.08
+204,"Shanxi Luliang City Xing County People's Procuratorate",3,0.08
+205,"Xinjiang Yili Kazakh Autonomous Prefecture Kuitun City People's Procuratorate",3,0.08
+206,"Sichuan Ganzi Tibetan Autonomous Prefecture Kangding City People's Procuratorate",3,0.08
+207,"Yunnan Pu'er City Jingdong Yi Autonomous County People's Procuratorate",3,0.08
+208,"Jiangsu Yancheng City Dongtai City People's Procuratorate",2,0.05
+209,"Sichuan Liangshan Yi Autonomous Prefecture Huidong County People's Procuratorate",2,0.05
+210,"Ningxia Zhongwei City Zhongning County People's Procuratorate",2,0.05
+211,"Henan Luohe City Linying County People's Procuratorate",2,0.05
+212,"Shanxi Luliang City Lin County People's Procuratorate",2,0.05
+213,"Shaanxi Shangluo City Danfeng County People's Procuratorate",2,0.05
+214,"Inner Mongolia Wulanchabu City Jining District People's Procuratorate",2,0.05
+215,"Xinjiang Kezileisu Kyrgyz Autonomous Prefecture Wuqia County People's Procuratorate",2,0.05
+216,"Shanxi Datong City Yungang District People's Procuratorate",2,0.05
+217,"Heilongjiang Yichun City Yimei District People's Procuratorate",2,0.05
+218,"Zhejiang Jinhua City Lanxi City People's Procuratorate",2,0.05
+219,"Xinjiang Production and Construction Corps Alaer Reclamation Area People's Procuratorate",2,0.05
+220,"Xinjiang Production and Construction Corps Emin Reclamation Area People's Procuratorate",2,0.05
+221,"Sichuan Liangshan Yi Autonomous Prefecture Mianning County People's Procuratorate",2,0.05
+222,"Beijing Railway Transport Procuratorate",2,0.05
+223,"Yunnan Lijiang City Huaping County People's Procuratorate",2,0.05
+224,"Guangdong Qingyuan City Liannan Yao Autonomous County People's Procuratorate",2,0.05
+225,"Anhui Fuyang City Funan County People's Procuratorate",2,0.05
+226,"Jilin Jilin City Fengman District People's Procuratorate",2,0.05
+227,"Jilin Jilin City Chuanying District People's Procuratorate",2,0.05
+228,"Datong Railway Transport Procuratorate",2,0.05
+229,"Zhejiang Huzhou City Wuxing District People's Procuratorate",2,0.05
+230,"Guangdong Zhanjiang City Wuchuan City People's Procuratorate",2,0.05
+231,"Jiangsu Suzhou City Wujiang District People's Procuratorate",2,0.05
+232,"Inner Mongolia Chifeng City Kalaqin Banner People's Procuratorate",2,0.05
+233,"Tianjin Railway Transport Procuratorate",2,0.05
+234,"Xinjiang Yili Kazakh Autonomous Prefecture Chabuchaerxibo Autonomous County People's Procuratorate",2,0.05
+235,"Shanxi Luliang City Lan County People's Procuratorate",2,0.05
+236,"Anhui Maanshan City Dangtu County People's Procuratorate",2,0.05
+237,"Sichuan Deyang City People's Procuratorate",2,0.05
+238,"Zhejiang Huzhou City Deqing County People's Procuratorate",2,0.05
+239,"Guangdong Jieyang City Jiedong District People's Procuratorate",2,0.05
+240,"Jiangxi Nanchang City Xinjian District People's Procuratorate",2,0.05
+241,"Guangdong Yunfu City Xinxing County People's Procuratorate",2,0.05
+242,"Guangdong Jieyang City Puning City People's Procuratorate",2,0.05
+243,"Guizhou Qianxinan Bouyei and Miao Autonomous Prefecture Wangmo County People's Procuratorate",2,0.05
+244,"Shanxi Luliang City Liulin County People's Procuratorate",2,0.05
+245,"Jiangxi Xinyu City Fenyi County People's Procuratorate",2,0.05
+246,"Jiangsu Changzhou City Wujin District People's Procuratorate",2,0.05
+247,"Third Branch of the Tianjin People's Procuratorate",2,0.05
+248,"Tianjin Hedong District People's Procuratorate",2,0.05
+249,"Guangxi Qinzhou City Pubei County People's Procuratorate",2,0.05
+250,"Hainan Haikou City People's Procuratorate",2,0.05
+251,"Guangdong Shanwei City Haifeng County People's Procuratorate",2,0.05
+252,"Hebei Baoding City Laiyuan County People's Procuratorate",2,0.05
+253,"Chongqing Jiangjin District People's Procuratorate",2,0.05
+254,"Chongqing Tongnan District People's Procuratorate",2,0.05
+255,"Shaanxi Baoji City Weibin District People's Procuratorate",2,0.05
+256,"Hunan Yueyang City Xiangyin County People's Procuratorate",2,0.05
+257,"Hebei Tangshan City Luan County People's Procuratorate",2,0.05
+258,"Heilongjiang Mudanjiang City Dongan District People's Procuratorate",2,0.05
+259,"Fujian Quanzhou City Shishi City People's Procuratorate",2,0.05
+260,"Zhejiang Wenzhou City Ruian City People's Procuratorate",2,0.05
+261,"Zhejiang Ningbo City Yinzhou District People's Procuratorate",2,0.05
+262,"Ningxia Wuzhong City Yanchi County People's Procuratorate",2,0.05
+263,"Guizhou Panzhou City People's Procuratorate",2,0.05
+264,"Shanxi Luliang City Lishi District People's Procuratorate",2,0.05
+265,"Shaanxi Qinlingnanlu Prefecture People's Procuratorate",2,0.05
+266,"Jiangsu Nanjing City Qinhuai District People's Procuratorate",2,0.05
+267,"Shaanxi Ankang City Ziyang County People's Procuratorate",2,0.05
+268,"Yunnan Baoshan City Tengchong City People's Procuratorate",2,0.05
+269,"Zhejiang Zhoushan City Dinghai District People's Procuratorate",2,0.05
+270,"Yunnan Dehong Dai and Jingpo Autonomous Prefecture Mang City People's Procuratorate",2,0.05
+271,"Hengyang Railway Transport Procuratorate, Hunan",2,0.05
+272,"Jiangxi Yichun City Yuanzhou District People's Procuratorate",2,0.05
+273,"Guizhou Anshun City Xixiu District People's Procuratorate",2,0.05
+274,"Ningxia Guyuan City Xiji County People's Procuratorate",2,0.05
+275,"Guangdong Zhanjiang City Chikan District People's Procuratorate",2,0.05
+276,"Guangdong Qingyuan City Lianzhou City People's Procuratorate",2,0.05
+277,"Gansu Gannan Tibetan Autonomous Prefecture Diebu County People's Procuratorate",2,0.05
+278,"Jiangsu Xuzhou City Pizhou City People's Procuratorate",2,0.05
+279,"Guangdong Yunfu City Yunan County People's Procuratorate",2,0.05
+280,"Sichuan Aba Tibetan and Qiang Autonomous Prefecture Jinchuan County People's Procuratorate",2,0.05
+281,"Ningxia Yinchuan City Jinfeng District People's Procuratorate",2,0.05
+282,"Guizhou Anshun City Zhenning Bouyei and Miao Autonomous County People's Procuratorate",2,0.05
+283,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Zhenyuan County People's Procuratorate",2,0.05
+284,"Jilin Changchun City Nanguan District People's Procuratorate",2,0.05
+285,"Hunan Changsha City Wangcheng District People's Procuratorate",2,0.05
+286,"Shanxi Yangquan City Jiao District People's Procuratorate",2,0.05
+287,"Xinjiang Boertala Mongol Autonomous Prefecture Alashankou City People's Procuratorate",2,0.05
+288,"Yunnan Baoshan City Longyang District People's Procuratorate",2,0.05
+289,"Anhui Maanshan City Yushan District People's Procuratorate",2,0.05
+290,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Leishan County People's Procuratorate",2,0.05
+291,"Anhui Fuyang City Yingshang County People's Procuratorate",2,0.05
+292,"Heilongjiang Heihe City Beian City People's Procuratorate",2,0.05
+293,"Heilongjiang Harbin City Fangzheng County People's Procuratorate",2,0.05
+294,"Heilongjiang Mudanjiang City Muleng City People's Procuratorate",2,0.05
+295,"Sichuan Huili City People's Procuratorate",2,0.05
+296,"Heilongjiang Qitaihe City Xinxing District People's Procuratorate",2,0.05
+297,"Guangxi Wuzhou City Wanxiu District People's Procuratorate",2,0.05
+298,"Beijing Miyun District People's Procuratorate",2,0.05
+299,"Guizhou Xingren City People's Procuratorate",2,0.05
+300,"Xinjiang Tacheng Prefecture Tacheng City People's Procuratorate",2,0.05
+301,"Shaanxi Tongchuan City Yijun County People's Procuratorate",2,0.05
+302,"Xinjiang Yili Kazakh Autonomous Prefecture Nileike County People's Procuratorate",2,0.05
+303,"Inner Mongolia Tongliao City Keerqinzuoyizhong Banner People's Procuratorate",2,0.05
+304,"Hebei Handan City Wuan City People's Procuratorate",2,0.05
+305,"Zhejiang Wenzhou City Taishun County People's Procuratorate",2,0.05
+306,"Jiangsu Huaian City Hongze District People's Procuratorate",2,0.05
+307,"Chongqing Jiulongpo District People's Procuratorate",2,0.05
+308,"Jiangxi Jiujiang City Hukou County People's Procuratorate",2,0.05
+309,"Guangxi Wuzhou City Cangwu County People's Procuratorate",2,0.05
+310,"Guizhou Bijie City Hezhang County People's Procuratorate",2,0.05
+311,"Zhejiang Lishui City Qingtian County People's Procuratorate",2,0.05
+312,"Yunnan Qujing City Malong District People's Procuratorate",2,0.05
+313,"Heilongjiang Qiqihar City Gannan County People's Procuratorate",2,0.05
+314,"Heilongjiang Harbin City Tonghe County People's Procuratorate",2,0.05
+315,"Shandong Linyi City Pingyi County People's Procuratorate",2,0.05
+316,"Shandong Jining City Wenshang County People's Procuratorate",2,0.05
+317,"Shandong Linyi City Lanling County People's Procuratorate",2,0.05
+318,"Hubei Shiyan City Yunyang District People's Procuratorate",2,0.05
+319,"Xinjiang Changji Hui Autonomous Prefecture Fukang City People's Procuratorate",2,0.05
+320,"Guizhou Bijie City Qixingguan District People's Procuratorate",1,0.03
+321,"Heilongjiang Qitaihe City Taoshan District People's Procuratorate",1,0.03
+322,"Jiangxi Jian City Wanan County People's Procuratorate",1,0.03
+323,"Jiangxi Shangrao City Wannian County People's Procuratorate",1,0.03
+324,"Dongguan No. 1 Municipal District People's Procuratorate",1,0.03
+325,"Jilin Liaoyuan City Dongfeng County People's Procuratorate",1,0.03
+326,"Jiangsu Lianyungang City Donghai County People's Procuratorate",1,0.03
+327,"Liaoning Dalian City Zhongshan District People's Procuratorate",1,0.03
+328,"Guangdong Meizhou City Fengshun County People's Procuratorate",1,0.03
+329,"Inner Mongolia Bayannaoer City Linhe District People's Procuratorate",1,0.03
+330,"Anhui Fuyang City Linquan County People's Procuratorate",1,0.03
+331,"Zhejiang Hangzhou City Linping District People's Procuratorate",1,0.03
+332,"Gansu Dingxi City Lintao County People's Procuratorate",1,0.03
+333,"Urumqi Railway Transport Procuratorate",1,0.03
+334,"Jiangxi Jingdezhen City Leping City People's Procuratorate",1,0.03
+335,"Sichuan Leshan City People's Procuratorate",1,0.03
+336,"Inner Mongolia Baotou City Donghe District People's Procuratorate",1,0.03
+337,"Yunnan Lincang City Yun County People's Procuratorate",1,0.03
+338,"Shanxi Xinzhou City Wutai County People's Procuratorate",1,0.03
+339,"Shanxi Luliang City Jiaokou County People's Procuratorate",1,0.03
+340,"Shanxi Luliang City Jiaocheng County People's Procuratorate",1,0.03
+341,"Zhejiang Taizhou City Xianju County People's Procuratorate",1,0.03
+342,"Zhejiang Ningbo City Yuyao City People's Procuratorate",1,0.03
+343,"Guangdong Foshan City Chancheng District People's Procuratorate",1,0.03
+344,"Yunnan Baoshan City People's Procuratorate",1,0.03
+345,"Guizhou Guiyang City Xiuwen County People's Procuratorate",1,0.03
+346,"Yunnan Honghe Hani and Yi Autonomous Prefecture Yuanyang County People's Procuratorate",1,0.03
+347,"Anhui Chuzhou City Quanjiao County People's Procuratorate",1,0.03
+348,"Guizhou Liupanshui City People's Procuratorate",1,0.03
+349,"Xinjiang Production and Construction Corps Chepaizi Reclamation Area People's Procuratorate",1,0.03
+350,"Anhui Huainan City Fengtai County People's Procuratorate",1,0.03
+351,"Guangxi Chongzuo City Pingxiang City People's Procuratorate",1,0.03
+352,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Jianhe County People's Procuratorate",1,0.03
+353,"Shaanxi Hanzhong City Mian County People's Procuratorate",1,0.03
+354,"Guangxi Beihai City Tieshangang District People's Procuratorate",1,0.03
+355,"Zhejiang Huzhounantaihu New Area People's Procuratorate",1,0.03
+356,"Guangxi Nanning City People's Procuratorate",1,0.03
+357,"Guizhou Guiyang City Nanming District People's Procuratorate",1,0.03
+358,"Hebei Xingtai City Nangong City People's Procuratorate",1,0.03
+359,"Ningxia Zhongwei City Shapotou District People's Procuratorate",1,0.03
+360,"Henan Xinxiang City Weibin District People's Procuratorate",1,0.03
+361,"Heilongjiang Shuangyashan City Lingdong District People's Procuratorate",1,0.03
+362,"Yunnan Lincang City Shuangjiang Lahu, Wa, Blang and Dai Autonomous County People's Procuratorate",1,0.03
+363,"Hebei Chengde City Shuangluan District People's Procuratorate",1,0.03
+364,"Zhejiang Taizhou City Wenling City People's Procuratorate",1,0.03
+365,"Zhejiang Taizhou City Huangyan District People's Procuratorate",1,0.03
+366,"Jilin Yanbian Korean Autonomous Prefecture Helong City People's Procuratorate",1,0.03
+367,"Heilongjiang Harbin City Daowai District People's Procuratorate",1,0.03
+368,"Heilongjiang Harbin City Songbei District People's Procuratorate",1,0.03
+369,"Inner Mongolia Wulanchabu City Siziwang Banner People's Procuratorate",1,0.03
+370,"Jiangxi Fuzhou City Nancheng County People's Procuratorate",1,0.03
+371,"Chongqing Chengkou County People's Procuratorate",1,0.03
+372,"Yunnan Pu'er City Mojiang Hani Autonomous County People's Procuratorate",1,0.03
+373,"Gansu Gannan Tibetan Autonomous Prefecture Xiahe County People's Procuratorate",1,0.03
+374,"Guizhou Bijie City Dafang County People's Procuratorate",1,0.03
+375,"Zhejiang Taizhou City Tiantai County People's Procuratorate",1,0.03
+376,"Inner Mongolia Tongliao City Naiman Banner People's Procuratorate",1,0.03
+377,"Shanxi Luliang City Xiaoyi City People's Procuratorate",1,0.03
+378,"Yunnan Pu'er City Menglian Dai, Lahu and Wa Autonomous County People's Procuratorate",1,0.03
+379,"Shanxi Xinzhou City Ningwu County People's Procuratorate",1,0.03
+380,"Hebei Xingtai City Ningjin County People's Procuratorate",1,0.03
+381,"Zhejiang Ningbo City Ninghai County People's Procuratorate",1,0.03
+382,"Jiangsu Nanjing City Lishui District People's Procuratorate",1,0.03
+383,"Jiangxi Pingxiang City Anyuan District People's Procuratorate",1,0.03
+384,"Shanxi Xinzhou City Dingxiang County People's Procuratorate",1,0.03
+385,"Sichuan Yibin City People's Procuratorate",1,0.03
+386,"Yunnan Qujing City Fuyuan County People's Procuratorate",1,0.03
+387,"Fujian Ningde City Pingnan County People's Procuratorate",1,0.03
+388,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Cengong County People's Procuratorate",1,0.03
+389,"Zhejiang Shaoxing City Shengzhou City People's Procuratorate",1,0.03
+390,"Sichuan Chengdu City Jinjiang District People's Procuratorate",1,0.03
+391,"Chengdu Railway Transport Branch of the Sichuan Provincial People's Procuratorate",1,0.03
+392,"Tibet Linzhi City Gongbujiangda County People's Procuratorate",1,0.03
+393,"Shanxi Datong City Zuoyun County People's Procuratorate",1,0.03
+394,"Xinjiang Bayinguoleng Mongol Autonomous Prefecture People's Procuratorate",1,0.03
+395,"Sichuan Liangshan Yi Autonomous Prefecture Butuo County People's Procuratorate",1,0.03
+396,"Shanxi Datong City Cheng District People's Procuratorate",1,0.03
+397,"Sichuan Mianyang City Pingwu County People's Procuratorate",1,0.03
+398,"Shanxi Shuozhou City Pinglu District People's Procuratorate",1,0.03
+399,"Zhejiang Jiaxing City Pinghu City People's Procuratorate",1,0.03
+400,"Hebei Xingtai City Pingxiang County People's Procuratorate",1,0.03
+401,"Sichuan Guangyuan City People's Procuratorate",1,0.03
+402,"Sichuan Guangan City People's Procuratorate",1,0.03
+403,"Anhui Guangde City People's Procuratorate",1,0.03
+404,"Zhejiang Lishui City Qingyuan County People's Procuratorate",1,0.03
+405,"Heilongjiang Daqing City Longfeng District People's Procuratorate",1,0.03
+406,"Anhui Hefei City Lujiang County People's Procuratorate",1,0.03
+407,"Anhui Hefei City Luyang District People's Procuratorate",1,0.03
+408,"Shanxi Shuozhou City Ying County People's Procuratorate",1,0.03
+409,"Zhejiang Hangzhou City Jiande City People's Procuratorate",1,0.03
+410,"Zhejiang Quzhou City Kaihua County People's Procuratorate",1,0.03
+411,"Hebei Zhangjiakou City People's Procuratorate",1,0.03
+412,"Ningxia Guyuan City Pengyang County People's Procuratorate",1,0.03
+413,"Jiangxi Jiujiang City Dean County People's Procuratorate",1,0.03
+414,"Huaihua Railway Transport Procuratorate",1,0.03
+415,"Fujian Xiamen City Siming District People's Procuratorate",1,0.03
+416,"Inner Mongolia Tongliao City Zhalute Banner People's Procuratorate",1,0.03
+417,"Inner Mongolia Hohhot City Tuoketuo County People's Procuratorate",1,0.03
+418,"Jilin Songyuan City Fuyu City People's Procuratorate",1,0.03
+419,"Zhejiang Hangzhou City Gongshu District People's Procuratorate",1,0.03
+420,"Sichuan Panzhihua City Dong District People's Procuratorate",1,0.03
+421,"Sichuan Panzhihua City People's Procuratorate",1,0.03
+422,"Hunan Yongzhou City Xintian County People's Procuratorate",1,0.03
+423,"Liaoning Shenyang City Xinmin City People's Procuratorate",1,0.03
+424,"Zhejiang Shaoxing City Xinchang County People's Procuratorate",1,0.03
+425,"Hebei Xingtai City Xinhe County People's Procuratorate",1,0.03
+426,"Shanxi Luliang City Fangshan County People's Procuratorate",1,0.03
+427,"Yunnan Baoshan City Shidian County People's Procuratorate",1,0.03
+428,"Jiangsu Suzhou City Kunshan City People's Procuratorate",1,0.03
+429,"Kunming Railway Transport Procuratorate",1,0.03
+430,"Anhui Chuzhou City Mingguang City People's Procuratorate",1,0.03
+431,"Yunnan Yuxi City Yimen County People's Procuratorate",1,0.03
+432,"Guizhou Anshun City Puding County People's Procuratorate",1,0.03
+433,"Sichuan Liangshan Yi Autonomous Prefecture Puge County People's Procuratorate",1,0.03
+434,"Hebei Hengshui City Jing County People's Procuratorate",1,0.03
+435,"Zhejiang Hangzhou City Fuyang District People's Procuratorate",1,0.03
+436,"Zhejiang Hangzhou City Tonglu County People's Procuratorate",1,0.03
+437,"Jilin Songyuan City People's Procuratorate",1,0.03
+438,"Hebei Hengshui City Zaoqiang County People's Procuratorate",1,0.03
+439,"Hebei Xingtai City Baixiang County People's Procuratorate",1,0.03
+440,"Jiangxi Jiujiang City Chaisang District People's Procuratorate",1,0.03
+441,"Yunnan Dehong Dai and Jingpo Autonomous Prefecture Lianghe County People's Procuratorate",1,0.03
+442,"Yunnan Chuxiong Yi Autonomous Prefecture People's Procuratorate",1,0.03
+443,"Gansu Lanzhou City Yuzhong County People's Procuratorate",1,0.03
+444,"Jiangxi Shangrao City Hengfeng County People's Procuratorate",1,0.03
+445,"Shanxi Yuncheng City Yongji City People's Procuratorate",1,0.03
+446,"Gansu Jinchang City Yongchang County People's Procuratorate",1,0.03
+447,"Jilin Jilin City Yongji County People's Procuratorate",1,0.03
+448,"Zhejiang Quzhou City Jiangshan City People's Procuratorate",1,0.03
+449,"Shanxi Luliang City Fenyang City People's Procuratorate",1,0.03
+450,"Hunan Yiyang City Yuanjiang City People's Procuratorate",1,0.03
+451,"Liaoning Shenyang City People's Procuratorate",1,0.03
+452,"Liaoning Shenyang City Tiexi District People's Procuratorate",1,0.03
+453,"Liaoning Dalian City Shahekou District People's Procuratorate",1,0.03
+454,"Shanghai Xuhui District People's Procuratorate",1,0.03
+455,"Jiangsu Suqian City Shuyang County People's Procuratorate",1,0.03
+456,"Shanxi Xinzhou City Hequ County People's Procuratorate",1,0.03
+457,"Qinghai Yushu Tibetan Autonomous Prefecture Zhiduo County People's Procuratorate",1,0.03
+458,"Shandong Binzhou City Zhanhua District People's Procuratorate",1,0.03
+459,"Jiangsu Xuzhou City Quanshan District People's Procuratorate",1,0.03
+460,"Jiangsu Taizhou City Hailing District People's Procuratorate",1,0.03
+461,"Sichuan Luzhou City People's Procuratorate",1,0.03
+462,"Shaanxi Hanzhong City Yang County People's Procuratorate",1,0.03
+463,"Tianjin Hongqiao District People's Procuratorate",1,0.03
+464,"Zhejiang Huzhou City Nanxun District People's Procuratorate",1,0.03
+465,"Yunnan Xishuangbanna Dai Autonomous Prefecture Menghai County People's Procuratorate",1,0.03
+466,"Ningxia Zhongwei City Haiyuan County People's Procuratorate",1,0.03
+467,"Chongqing Wanzhou District People's Procuratorate",1,0.03
+468,"Chongqing Yubei District People's Procuratorate",1,0.03
+469,"Third Branch of the Chongqing People's Procuratorate",1,0.03
+470,"Chongqing Yongchuan District People's Procuratorate",1,0.03
+471,"Chongqing Dazu District People's Procuratorate",1,0.03
+472,"Jiangxi Nanchang City Qingshanhu District People's Procuratorate",1,0.03
+473,"Hainan Chengmai County People's Procuratorate",1,0.03
+474,"Jiangxi Jiujiang City Lianxi District People's Procuratorate",1,0.03
+475,"Shanxi Datong City Lingqiu County People's Procuratorate",1,0.03
+476,"Anhui Huaibei City Lieshan District People's Procuratorate",1,0.03
+477,"Yunnan Lijiang City Yulong Naxi Autonomous County People's Procuratorate",1,0.03
+478,"Yunnan Yuxi City Hongta District People's Procuratorate",1,0.03
+479,"Guangdong Zhuhai City Doumen District People's Procuratorate",1,0.03
+480,"Second Branch of the Hainan Provincial People's Procuratorate",1,0.03
+481,"Anhui Hefei City Yaohai District People's Procuratorate",1,0.03
+482,"Liaoning Dalian City Wafangdian City People's Procuratorate",1,0.03
+483,"Sichuan Ganzi Tibetan Autonomous Prefecture People's Procuratorate",1,0.03
+484,"Liaoning Dalian City Ganjingzi District People's Procuratorate",1,0.03
+485,"Zhejiang Ningbo City Fenghua City People's Procuratorate",1,0.03
+486,"Zhejiang Ningbo City Haishu District People's Procuratorate",1,0.03
+487,"Guizhou Guiyang City Baiyun District People's Procuratorate",1,0.03
+488,"Yunnan Dehong Dai and Jingpo Autonomous Prefecture Yingjiang County People's Procuratorate",1,0.03
+489,"Sichuan Liangshan Yi Autonomous Prefecture Yanyuan County People's Procuratorate",1,0.03
+490,"Yunnan Kunming City Panlong District People's Procuratorate",1,0.03
+491,"Jiangsu Xuzhou City Suining County People's Procuratorate",1,0.03
+492,"Ningxia Shizuishan City Huinong District People's Procuratorate",1,0.03
+493,"Sichuan Ya'an City Shimian County People's Procuratorate",1,0.03
+494,"Shanxi Luliang City Shilou County People's Procuratorate",1,0.03
+495,"Shanxi Xinzhou City Shenchi County People's Procuratorate",1,0.03
+496,"Shanxi Xinzhou City Fanzhi County People's Procuratorate",1,0.03
+497,"Yunnan Honghe Hani and Yi Autonomous Prefecture Honghe County People's Procuratorate",1,0.03
+498,"Zhejiang Shaoxing City Shangyu District People's Procuratorate",1,0.03
+499,"Shanxi Yuncheng City Jiang County People's Procuratorate",1,0.03
+500,"Sichuan Mianyang City People's Procuratorate",1,0.03
+501,"Guangdong Yunfu City Luoding City People's Procuratorate",1,0.03
+502,"Sichuan Liangshan Yi Autonomous Prefecture Meigu County People's Procuratorate",1,0.03
+503,"Guangdong Shaoguan City Wengyuan County People's Procuratorate",1,0.03
+504,"Fujian Xiamen City Xiangan District People's Procuratorate",1,0.03
+505,"Shaanxi Tongchuan City Yaozhou District People's Procuratorate",1,0.03
+506,"Sichuan Zigong City Ziliujing District People's Procuratorate",1,0.03
+507,"Sichuan Zigong City People's Procuratorate",1,0.03
+508,"Anhui Wuhu City People's Procuratorate",1,0.03
+509,"Guizhou Guiyang City Huaxi District People's Procuratorate",1,0.03
+510,"Guangdong Qingyuan City Yingde City People's Procuratorate",1,0.03
+511,"Guangxi Wuzhou City Mengshan County People's Procuratorate",1,0.03
+512,"Zhejiang Quzhou City Longyou County People's Procuratorate",1,0.03
+513,"Anhui Lu'an City Yuan District People's Procuratorate",1,0.03
+514,"Zhejiang Shaoxing City Zhuji City People's Procuratorate",1,0.03
+515,"Guizhou Qianxinan Bouyei and Miao Autonomous Prefecture Zhenfeng County People's Procuratorate",1,0.03
+516,"Yunnan Nujiang Lisu Autonomous Prefecture Gongshan Derung and Nu Autonomous County People's Procuratorate",1,0.03
+517,"Sichuan Ziyang City People's Procuratorate",1,0.03
+518,"Jiangxi Ganzhou City Gan County People's Procuratorate",1,0.03
+519,"Sichuan Dazhou City People's Procuratorate",1,0.03
+520,"Inner Mongolia Ordos City Dalate Banner People's Procuratorate",1,0.03
+521,"Jilin Baicheng City Tongyu County People's Procuratorate",1,0.03
+522,"Guangdong Zhanjiang City Suixi County People's Procuratorate",1,0.03
+523,"Anhui Tongling City Jiao District People's Procuratorate",1,0.03
+524,"Shandong Linyi City Tancheng County People's Procuratorate",1,0.03
+525,"Hunan Chenzhou City Anren County People's Procuratorate",1,0.03
+526,"Hunan Chenzhou City Rucheng County People's Procuratorate",1,0.03
+527,"Jiangxi Jiujiang City Douchang County People's Procuratorate",1,0.03
+528,"Hubei Yichang City Sanxiaba District People's Procuratorate",1,0.03
+529,"Hubei Enshi Tujia and Miao Autonomous Prefecture Lichuan City People's Procuratorate",1,0.03
+530,"Hubei Enshi Tujia and Miao Autonomous Prefecture Enshi City People's Procuratorate",1,0.03
+531,"Hubei Enshi Tujia and Miao Autonomous Prefecture Jianshi County People's Procuratorate",1,0.03
+532,"Hubei Enshi Tujia and Miao Autonomous Prefecture Laifeng County People's Procuratorate",1,0.03
+533,"Hubei Enshi Tujia and Miao Autonomous Prefecture Hefeng County People's Procuratorate",1,0.03
+534,"Hubei Huangshi City Daye City People's Procuratorate",1,0.03
+535,"Hubei Huangshi City Huangshigang District People's Procuratorate",1,0.03
+536,"Hubei Huangshi City Tieshan District People's Procuratorate",1,0.03
+537,"Chongqing Youyang Tujia and Miao Autonomous County People's Procuratorate",1,0.03
+538,"Anhui Lu'an City Jinan District People's Procuratorate",1,0.03
+539,"Guizhou Bijie City Jinsha County People's Procuratorate",1,0.03
+540,"Guizhou Liupanshui City Zhongshan District People's Procuratorate",1,0.03
+541,"Guangxi Qinzhou City Qinnan District People's Procuratorate",1,0.03
+542,"Shaanxi Hanzhong City Zhenba County People's Procuratorate",1,0.03
+543,"Yunnan Pu'er City Zhenyuan Yi, Hani and Lahu Autonomous County People's Procuratorate",1,0.03
+544,"Hunan Changsha City Kaifu District People's Procuratorate",1,0.03
+545,"Zhejiang Huzhou City Changxing County People's Procuratorate",1,0.03
+546,"Guangxi Wuzhou City Zhangzhou District People's Procuratorate",1,0.03
+547,"Shandong Liaocheng City Yanggu County People's Procuratorate",1,0.03
+548,"Sichuan Aba Tibetan and Qiang Autonomous Prefecture People's Procuratorate",1,0.03
+549,"Sichuan Ya'an City People's Procuratorate",1,0.03
+550,"Jiangsu Nanjing City Yuhuatai District People's Procuratorate",1,0.03
+551,"Anhui Lu'an City Huoshan County People's Procuratorate",1,0.03
+552,"Anhui Lu'an City Huoqiu County People's Procuratorate",1,0.03
+553,"Fujian Ningde City Xiapu County People's Procuratorate",1,0.03
+554,"Anhui Chizhou City Qingyang County People's Procuratorate",1,0.03
+555,"Ningxia Wuzhong City Qingtongxia City People's Procuratorate",1,0.03
+556,"Shanxi Xinzhou City Jingle County People's Procuratorate",1,0.03
+557,"Yunnan Diqing Tibetan Autonomous Prefecture Shangri-La City People's Procuratorate",1,0.03
+558,"Heilongjiang Jixi City Chengzihe District People's Procuratorate",1,0.03
+559,"Heilongjiang Jixi City Didao District People's Procuratorate",1,0.03
+560,"Heilongjiang Qiqihar City Kedong County People's Procuratorate",1,0.03
+561,"Heilongjiang Qitaihe City Boli County People's Procuratorate",1,0.03
+562,"Heilongjiang Jiamusi City Tongjiang City People's Procuratorate",1,0.03
+563,"Baoquanling People's Procuratorate",1,0.03
+564,"Heilongjiang Daqing City Zhaozhou County People's Procuratorate",1,0.03
+565,"Heilongjiang Suihua City Suileng County People's Procuratorate",1,0.03
+566,"Heilongjiang Mudanjiang City Hailin City People's Procuratorate",1,0.03
+567,"Heilongjiang Suihua City Qinggang County People's Procuratorate",1,0.03
+568,"Heilongjiang Qitaihe City Qiezihe District People's Procuratorate",1,0.03
+569,"Shanxi Yuncheng City Wanrong County People's Procuratorate",1,0.03
+570,"Dongguan No. 3 Municipal District People's Procuratorate",1,0.03
+571,"Shanxi Luliang City Zhongyang County People's Procuratorate",1,0.03
+572,"Chongqing Fengdou County People's Procuratorate",1,0.03
+573,"Zhejiang Taizhou City Linhai City People's Procuratorate",1,0.03
+574,"Yunnan Lincang City Linxiang District People's Procuratorate",1,0.03
+575,"Liaoning Dandong City Zhenxing District People's Procuratorate",1,0.03
+576,"Jiangsu Zhenjiang City Danyang City People's Procuratorate",1,0.03
+577,"Zhejiang Lishui City Liandou District People's Procuratorate",1,0.03
+578,"Liaoning Jinzhou City Yi County People's Procuratorate",1,0.03
+579,"Guizhou Guiyang City Wudang District People's Procuratorate",1,0.03
+580,"Guizhou Guiyang City Yunyan District People's Procuratorate",1,0.03
+581,"Jiangsu Zhenjiang City Jingkou District People's Procuratorate",1,0.03
+582,"Beijing Shijingshan District People's Procuratorate",1,0.03
+583,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Congjiang County People's Procuratorate",1,0.03
+584,"Shanxi Xinzhou City Dai County People's Procuratorate",1,0.03
+585,"Jinlin District People's Procuratorate, Yichun, Heilongjiang",1,0.03
+586,"Jiangxi Shangrao City Yugan County People's Procuratorate",1,0.03
+587,"Guizhou Zunyi City Yuqing County People's Procuratorate",1,0.03
+588,"Guangdong Foshan City Nanhai District People's Procuratorate",1,0.03
+589,"Guangdong Qingyuan City Fugang County People's Procuratorate",1,0.03
+590,"Jiangxi Jiujiang City Xiushui County People's Procuratorate",1,0.03
+591,"Shanxi Xinzhou City Pianguan County People's Procuratorate",1,0.03
+592,"Yunnan Yuxi City Yuanjiang Hani, Yi and Dai Autonomous County People's Procuratorate",1,0.03
+593,"Yunnan Nujiang Lisu Autonomous Prefecture Lanping Bai and Pumi Autonomous County People's Procuratorate",1,0.03
+594,"Guizhou Anshun City Guanling Bouyei and Miao Autonomous County People's Procuratorate",1,0.03
+595,"Hebei Chengde City Xinglong County People's Procuratorate",1,0.03
+596,"Jiangxi Ganzhou City Xingguo County People's Procuratorate",1,0.03
+597,"Jiangsu Taizhou City Xinghua City People's Procuratorate",1,0.03
+598,"Xinjiang Production and Construction Corps Kuitun Reclamation Area People's Procuratorate",1,0.03
+599,"Guizhou Qianxinan Bouyei and Miao Autonomous Prefecture Ceheng County People's Procuratorate",1,0.03
+600,"Guizhou Zunyi City Wuchuan Gelao and Miao Autonomous County People's Procuratorate",1,0.03
+601,"Chongqing Jiangbei District People's Procuratorate",1,0.03
+602,"Yunnan Yuxi City Huaning County People's Procuratorate",1,0.03
+603,"Shaanxi Hanzhong City Nanzheng District People's Procuratorate",1,0.03
+604,"Shanxi Xinzhou City Yuanping City People's Procuratorate",1,0.03
+605,"Yunnan Lijiang City Gucheng District People's Procuratorate",1,0.03
+606,"Zhejiang Taizhou City Jiaojiang District People's Procuratorate",1,0.03
+607,"Zhejiang Taizhou City Luqiao District People's Procuratorate",1,0.03
+608,"Fujian Xiamen City Tongan District People's Procuratorate",1,0.03
+609,"Inner Mongolia Tongliao City Keerqinzuoyihou Banner People's Procuratorate",1,0.03
+610,"Ningxia Wuzhong City Hongsibao District People's Procuratorate",1,0.03
+611,"Yunnan Kunming City Chenggong District People's Procuratorate",1,0.03
+612,"Heilongjiang Harbin City Xiangfang District People's Procuratorate",1,0.03
+613,"Sichuan Liangshan Yi Autonomous Prefecture Xide County People's Procuratorate",1,0.03
+614,"Zhejiang Jiaxing City Nanhu District People's Procuratorate",1,0.03
+615,"Zhejiang Jiaxing City People's Procuratorate",1,0.03
+616,"Shaanxi Hanzhong City Chenggu County People's Procuratorate",1,0.03
+617,"Guangdong Qingyuan City Qingcheng District People's Procuratorate",1,0.03
+618,"Yunnan Zhaotong City Daguan County People's Procuratorate",1,0.03
+619,"Jiangxi Yichun City Fengxin County People's Procuratorate",1,0.03
+620,"Guizhou Bijie City Weining Yi, Hui and Miao Autonomous County People's Procuratorate",1,0.03
+621,"Zhejiang Jinhua City Wucheng District People's Procuratorate",1,0.03
+622,"Jiangsu Nanjingjiangning Economic and Technological Development Zone People's Procuratorate",1,0.03
+623,"Yunnan Pu'er City Ninger Hani and Yi Autonomous County People's Procuratorate",1,0.03
+624,"Jilin Yanbian Korean Autonomous Prefecture Antu County People's Procuratorate",1,0.03
+625,"Zhejiang Huzhou City Anji County People's Procuratorate",1,0.03
+626,"Anhui Suzhou City Yongqiao District People's Procuratorate",1,0.03
+627,"Guangxi Hezhou City Fuchuan Yao Autonomous County People's Procuratorate",1,0.03
+628,"Yunnan Honghe Hani and Yi Autonomous Prefecture Pingbian Miao Autonomous County People's Procuratorate",1,0.03
+629,"Zhejiang Zhoushan City Daishan County People's Procuratorate",1,0.03
+630,"Yunnan Yuxi City Eshan Yi Autonomous County People's Procuratorate",1,0.03
+631,"Sichuan Chengdu City Pidou District People's Procuratorate",1,0.03
+632,"Sichuan Bazhong City People's Procuratorate",1,0.03
+633,"Guizhou Anshun City Pingba District People's Procuratorate",1,0.03
+634,"Ningxia Shizuishan City Pingluo County People's Procuratorate",1,0.03
+635,"Shanxi Taiyuan City Jiancaoping District People's Procuratorate",1,0.03
+636,"Shanxi Taiyuan City Yingze District People's Procuratorate",1,0.03
+637,"Shanxi Datong City Guangling County People's Procuratorate",1,0.03
+638,"Liaoning Dalian City Zhuanghe City People's Procuratorate",1,0.03
+639,"Heilongjiang Daqing City Datong District People's Procuratorate",1,0.03
+640,"Heilongjiang Daqing City Honggang District People's Procuratorate",1,0.03
+641,"Heilongjiang Daqing City Ranghulu District People's Procuratorate",1,0.03
+642,"Jiangxi Jiujiang City Lushan City People's Procuratorate",1,0.03
+643,"Yunnan Honghe Hani and Yi Autonomous Prefecture Kaiyuan City People's Procuratorate",1,0.03
+644,"Yunnan Honghe Hani and Yi Autonomous Prefecture Mile City People's Procuratorate",1,0.03
+645,"Yunnan Zhaotong City Yiliang County People's Procuratorate",1,0.03
+646,"Jiangxi Jiujiang City Pengze County People's Procuratorate",1,0.03
+647,"Guangdong Zhaoqing City Huaiji County People's Procuratorate",1,0.03
+648,"Yunnan Nujiang Lisu Autonomous Prefecture People's Procuratorate",1,0.03
+649,"Yunnan Pu'er City Simao District People's Procuratorate",1,0.03
+650,"Guizhou Guiyang City Xifeng County People's Procuratorate",1,0.03
+651,"Zhejiang Ningbo City Cixi City People's Procuratorate",1,0.03
+652,"Zhejiang Wenzhou City Wencheng County People's Procuratorate",1,0.03
+653,"Jiangsu Xuzhou City Xinyi City People's Procuratorate",1,0.03
+654,"Guangdong Shaoguan City Xinfeng County People's Procuratorate",1,0.03
+655,"Shaanxi Xianyang City Xunyi County People's Procuratorate",1,0.03
+656,"Yunnan Zhaotong City People's Procuratorate",1,0.03
+657,"Yunnan Pu'er City People's Procuratorate",1,0.03
+658,"Zhejiang Jingning County People's Procuratorate",1,0.03
+659,"Zhejiang Hangzhou City Linan City People's Procuratorate",1,0.03
+660,"Zhejiang Hangzhou City People's Procuratorate",1,0.03
+661,"Zhejiang Hangzhou City Xiaoshan District People's Procuratorate",1,0.03
+662,"Guizhou Tongren City Songtao Miao Autonomous County People's Procuratorate",1,0.03
+663,"Zhejiang Lishui City Songyang County People's Procuratorate",1,0.03
+664,"Shaanxi Yulin City Yuyang District People's Procuratorate",1,0.03
+665,"Guizhou Zunyi City Zhengan County People's Procuratorate",1,0.03
+666,"Hebei Hengshui City Wuyi County People's Procuratorate",1,0.03
+667,"Jiangxi Jiujiang City Wuning County People's Procuratorate",1,0.03
+668,"Liupanshui City Shuicheng District People's Procuratorate",1,0.03
+669,"Zhejiang Jinhua City Yongkang City People's Procuratorate",1,0.03
+670,"Jiangxi Jiujiang City Yongxiu County People's Procuratorate",1,0.03
+671,"Yunnan Zhaotong City Yongshan County People's Procuratorate",1,0.03
+672,"Liaoning Shenyang Economic and Technological Development Zone People's Procuratorate",1,0.03
+673,"Liaoning Shenyang City Huanggu District People's Procuratorate",1,0.03
+674,"Shanghai Fengxian District People's Procuratorate",1,0.03
+675,"Shanghai Baoshan District People's Procuratorate",1,0.03
+676,"Shanghai Songjiang District People's Procuratorate",1,0.03
+677,"Shanghai Pudong New Area People's Procuratorate",1,0.03
+678,"Yunnan Honghe Hani and Yi Autonomous Prefecture Hekou Yao Autonomous County People's Procuratorate",1,0.03
+679,"Jilin Baicheng City Taonan City People's Procuratorate",1,0.03
+680,"Zhejiang Jiaxing City Haining City People's Procuratorate",1,0.03
+681,"Jiangsu Huaian City Huaiyin District People's Procuratorate",1,0.03
+682,"Qianhai-Shekou Free Trade Zone People's Procuratorate, Shenzhen, Guangdong",1,0.03
+683,"Guangdong Shenzhen City Pingshan District People's Procuratorate",1,0.03
+684,"Chongqing Nanchuan District People's Procuratorate",1,0.03
+685,"Chongqing Dianjiang County People's Procuratorate",1,0.03
+686,"Second Branch of the Chongqing People's Procuratorate",1,0.03
+687,"Fifth Branch of the Chongqing People's Procuratorate",1,0.03
+688,"Chongqing Dadukou District People's Procuratorate",1,0.03
+689,"Chongqing Beibei District People's Procuratorate",1,0.03
+690,"Chongqing Rongchang District People's Procuratorate",1,0.03
+691,"Sichuan Dazhou City Qu County People's Procuratorate",1,0.03
+692,"Guizhou Zunyi City Meitan County People's Procuratorate",1,0.03
+693,"Zhejiang Huzhou City People's Procuratorate",1,0.03
+694,"Hunan Hengyang City People's Procuratorate",1,0.03
+695,"Shandong Zibo City Yiyuan County People's Procuratorate",1,0.03
+696,"Shaanxi Weinan City Tongguan County People's Procuratorate",1,0.03
+697,"Yunnan Chengjiang City People's Procuratorate",1,0.03
+698,"Yunnan Pu'er City Lancang Lahu Autonomous County People's Procuratorate",1,0.03
+699,"Hebei Shijiazhuang City Lingshou County People's Procuratorate",1,0.03
+700,"Yunnan Yuxi City People's Procuratorate",1,0.03
+701,"Gansu Qingyang City Huan County People's Procuratorate",1,0.03
+702,"Yunnan Dehong Dai and Jingpo Autonomous Prefecture Ruili City People's Procuratorate",1,0.03
+703,"Zhejiang Wenzhou City Ouhai District People's Procuratorate",1,0.03
+704,"Shaanxi Hanzhong City Liuba County People's Procuratorate",1,0.03
+705,"Jilin Baicheng City Taobei District People's Procuratorate",1,0.03
+706,"Hunan Yiyang City Anhua County People's Procuratorate",1,0.03
+707,"Hunan Yiyang City Heshan District People's Procuratorate",1,0.03
+708,"Jiangxi Ganzhou City Shicheng County People's Procuratorate",1,0.03
+709,"Yunnan Honghe Hani and Yi Autonomous Prefecture Shiping County People's Procuratorate",1,0.03
+710,"Zhejiang Jiaxing City Xiuzhou District People's Procuratorate",1,0.03
+711,"Guangdong Guangzhou City Baiyun District People's Procuratorate",1,0.03
+712,"Guizhou Bijie City Zhijin County People's Procuratorate",1,0.03
+713,"Zhejiang Shaoxing City Keqiao District People's Procuratorate",1,0.03
+714,"Sichuan Mianyang Economic and Technological Development Zone People's Procuratorate",1,0.03
+715,"Yunnan Honghe Hani and Yi Autonomous Prefecture Luchun County People's Procuratorate",1,0.03
+716,"Zhejiang Lishui City Jinyun County People's Procuratorate",1,0.03
+717,"Zhejiang Zhoushan City Shengsi County People's Procuratorate",1,0.03
+718,"Zhejiang Zhoushan City Putuo District People's Procuratorate",1,0.03
+719,"Zhejiang Wenzhou City Cangnan County People's Procuratorate",1,0.03
+720,"Yunnan Honghe Hani and Yi Autonomous Prefecture Mengzi City People's Procuratorate",1,0.03
+721,"Guizhou Guiyang City Guanshanhu District People's Procuratorate",1,0.03
+722,"Anhui Bozhou City Qiaocheng District People's Procuratorate",1,0.03
+723,"Jilin Tonghua City Huinan County People's Procuratorate",1,0.03
+724,"Inner Mongolia Baotou City Daerhanmaominganlianhe Banner People's Procuratorate",1,0.03
+725,"Hebei Tangshan City Zunhua City People's Procuratorate",1,0.03
+726,"Hebei Xingtai City Nanhe District People's Procuratorate",1,0.03
+727,"Hubei Enshi Tujia and Miao Autonomous Prefecture Xuanen County People's Procuratorate",1,0.03
+728,"Hubei Huangshi City Xialu District People's Procuratorate",1,0.03
+729,"Hubei Huangshi City People's Procuratorate",1,0.03
+730,"Hubei Huangshi City Xisaishan District People's Procuratorate",1,0.03
+731,"Hubei Huangshi City Yangxin County People's Procuratorate",1,0.03
+732,"Yunnan Honghe Hani and Yi Autonomous Prefecture Jinping Miao, Yao and Dai Autonomous County People's Procuratorate",1,0.03
+733,"Shaanxi Shangluo City Zhenan County People's Procuratorate",1,0.03
+734,"Jilin Baicheng City Zhenlai County People's Procuratorate",1,0.03
+735,"Shanxi Datong City Yanggao County People's Procuratorate",1,0.03
+736,"Shaanxi Baoji City Long County People's Procuratorate",1,0.03
+737,"Jilin Tonghua City Jian City People's Procuratorate",1,0.03
+738,"Xinjiang Tulufan City Gaochang District People's Procuratorate",1,0.03
+739,"Jiangxi Yichun City Gaoan City People's Procuratorate",1,0.03
+740,"Anhui Wuhu City Jiujiang District People's Procuratorate",1,0.03
+741,"Heilongjiang Jixi City Lishu District People's Procuratorate",1,0.03
+742,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Majiang County People's Procuratorate",1,0.03
+743,"Guangdong Zhanjiang City Mazhang District People's Procuratorate",1,0.03
+744,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Huangping County People's Procuratorate",1,0.03
+745,"Guizhou Qiandongnan Miao and Dong Autonomous Prefecture Liping County People's Procuratorate",1,0.03
+746,"Heilongjiang Qiqihar City Nehe City People's Procuratorate",1,0.03
+747,"Guangxi Chongzuo City Longzhou County People's Procuratorate",1,0.03
+748,"Zhejiang Lishui City Longquan City People's Procuratorate",1,0.03
+749,"Henan Anyang City Tangyin County People's Procuratorate",1,0.03
+750,"Anhui Huainan City Shou County People's Procuratorate",1,0.03
+751,"Shanxi Xinzhou City Kelan County People's Procuratorate",1,0.03
+752,"Shaanxi Yulin City Hengshan District People's Procuratorate",1,0.03
+753,"Qinghai Yushu Tibetan Autonomous Prefecture Yushu City People's Procuratorate",1,0.03
+754,"Liaoning Dalian City Jinzhou District People's Procuratorate",1,0.03
+755,"Shanxi Changzhi City Lucheng City People's Procuratorate",1,0.03
+756,"Anhui Lu'an City Shucheng County People's Procuratorate",1,0.03
+757,"Heilongjiang Jiamusi Railway Transport Procuratorate",1,0.03
+758,"Zhejiang Jinhua City Yiwu City People's Procuratorate",1,0.03
+759,"Gansu Lanzhou New Area People's Procuratorate",1,0.03
+760,"Qinghai Haixi Mongol and Tibetan Autonomous Prefecture Geermu City People's Procuratorate",1,0.03
+761,"Hunan Zhangjiajie City Cili County People's Procuratorate",1,0.03
+762,"Guangdong Zhanjiang Economic and Technological Development Zone People's Procuratorate",1,0.03
+763,"Zhejiang Ningbo City Beilun District People's Procuratorate",1,0.03
+764,"Hubei Shiyan City Zhushan County People's Procuratorate",1,0.03
+765,"Gansu Jiuquan City Suzhou District People's Procuratorate",1,0.03
+766,"Shandong Rizhao City Ju County People's Procuratorate",1,0.03
+767,"Hubei Jingzhou City People's Procuratorate",1,0.03
+768,"Jilin Baishan City Jingyu County People's Procuratorate",1,0.03
+769,"Shaanxi Weinan City Linwei District People's Procuratorate",1,0.03
+770,"Shandong Dezhou City Leling City People's Procuratorate",1,0.03
+771,"Hebei Handan City Hanshan District People's Procuratorate",1,0.03
+772,"Shaanxi Baoji City Qianyang County People's Procuratorate",1,0.03
+773,"Jiangxi Jian City Jizhou District People's Procuratorate",1,0.03
+774,"Henan Xinyang City Shangcheng County People's Procuratorate",1,0.03
+775,"Shandong Jinan City Shanghe County People's Procuratorate",1,0.03
+776,"Henan Nanyang City Wolong District People's Procuratorate",1,0.03
+777,"Yunnan Qujing City Xuanwei City People's Procuratorate",1,0.03
+778,"Fujian Ningde City Shouning County People's Procuratorate",1,0.03
+779,"Hebei Zhangjiakou City Wanquan District People's Procuratorate",1,0.03
+780,"Hebei Baoding City Xushui District People's Procuratorate",1,0.03
+781,"Shanxi Yuncheng City Xinjiang County People's Procuratorate",1,0.03
+782,"Inner Mongolia Chifeng City Songshan District People's Procuratorate",1,0.03
+783,"Fujian Longyan City Yongding District People's Procuratorate",1,0.03
+784,"Henan Zhoukou City Shenqiu County People's Procuratorate",1,0.03
+785,"Hubei Wuhan City Hongshan District People's Procuratorate",1,0.03
+786,"Inner Mongolia Hulunbeier City Hailaer District People's Procuratorate",1,0.03
+787,"Gansu Dingxi City Weiyuan County People's Procuratorate",1,0.03
+788,"Hebei Baoding City Mancheng District People's Procuratorate",1,0.03
+789,"Hebei Shijiazhuang City Jingxing Mining District People's Procuratorate",1,0.03
+790,"Inner Mongolia Tongliao City Keerqin District People's Procuratorate",1,0.03
+791,"Heilongjiang Suihua City Bei Forestry District People's Procuratorate",1,0.03
+792,"Sichuan Mianyang City Fucheng District People's Procuratorate",1,0.03
+793,"Gansu Gannan Tibetan Autonomous Prefecture Zhouqu County People's Procuratorate",1,0.03
+794,"Shandong Linyi City Mengyin County People's Procuratorate",1,0.03
+795,"Guangxi Liuzhou City Rongshui Miao Autonomous County People's Procuratorate",1,0.03
+796,"Henan Zhoukou City Xihua County People's Procuratorate",1,0.03
+797,"Henan Zhengzhou City Zhongyuan District People's Procuratorate",1,0.03
+798,"Gansu Jiuquan City Jinta County People's Procuratorate",1,0.03
+799,"Henan Nanyang City Zhenping County People's Procuratorate",1,0.03
+800,"Sichuan Yibin City Zhangning County People's Procuratorate",1,0.03
+801,"Shandong Qingdao City Licang District People's Procuratorate",1,0.03
+802,"Heilongjiang People's Procuratorate",1,0.03
