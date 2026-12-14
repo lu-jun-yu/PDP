@@ -73,7 +73,6 @@ FEATURES = Features(
         "relevant_articles": Sequence(Value("string")),
         "decision": Value("string"),
         "raw_reasoning_and_decision": Value("string"),
-        "source_url": Value("string"),
     }
 )
 
@@ -92,7 +91,6 @@ def _normalize_item(item: dict) -> dict:
         "relevant_articles": item.get("relevant_articles") or [],
         "decision": item.get("decision", ""),
         "raw_reasoning_and_decision": item.get("raw_reasoning_and_decision", ""),
-        "source_url": item.get("source_url", ""),
     }
 
 

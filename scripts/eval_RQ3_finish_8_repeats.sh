@@ -35,7 +35,7 @@ DATA_PATH="${DATA_PATH:-data/PDP-Bench}"
 SPLIT="${SPLIT:-test}"
 CHECKPOINT_BASE="${CHECKPOINT_BASE:-checkpoints}"
 RESULTS_BASE="${RESULTS_BASE:-results}"
-EXPECTED_SAMPLES="${EXPECTED_SAMPLES:-4630}"
+EXPECTED_SAMPLES="${EXPECTED_SAMPLES:-3950}"
 BATCH_SIZE="${BATCH_SIZE:-0}"
 
 DEFAULT_GROUPS="balanced DNP-40 DNP-55 SNP-40 SNP-55 IENP-40 IENP-55"
@@ -211,7 +211,7 @@ raise SystemExit(1)
 PY
 }
 
-# 用单次结果中的 4630 条 run_id=0 恢复 r8 checkpoint。
+# 用单次结果中的全部 run_id=0 记录恢复 r8 checkpoint。
 # 如果上次补跑中断，会保留已有的 run_id=1..7 记录。
 prepare_r8_checkpoint() {
     local source_dir="$1" checkpoint_file="$2"
