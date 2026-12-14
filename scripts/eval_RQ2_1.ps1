@@ -3,32 +3,41 @@
 # scripts/eval_RQ2_1.ps1 - RQ2.1 parallel reasoning-budget eval (OpenRouter)
 #
 # Single model; start one process per reasoning budget setting (test_rq2 split, 100 cases),
-# with 5 repeated runs per case.
+# with 8 repeated runs per case.
 #
 # Budget mode (mutually exclusive at API level):
 #   - "effort": pass --reasoning-effort for each entry in REASONING_EFFORTS
 #   - "max_tokens": pass --reasoning-max-tokens for each entry in REASONING_MAX_TOKENS_LIST
 #
 # Usage:
-#   .\scripts\eval_RQ2_1.ps1
+#   .\scripts\eval_RQ2_1.ps1 -Model openai/gpt-5.4
 # =============================================================
 
-param()
+param([string]$Model = $env:MODEL)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$MODEL = "qwen/qwen3.6-max-preview"
 $VARIANT = "original"
-
-# "effort" | "max_tokens"
-$REASONING_BUDGET_MODE = "max_tokens"
-$REASONING_EFFORTS = @("none") # "none", "low", "medium", "high", "xhigh"
-# OpenRouter 要求 completion 的 --max-tokens 严格大于 reasoning.max_tokens；勿让下列最大值 >= $MAX_TOKENS。
-$REASONING_MAX_TOKENS_LIST = @(2048, 4096)
+$REASONING_BUDGET_MODE = "effort"
+if (-not $Model) { $Model = "openai/gpt-5.4" }
+switch ($Model) {
+    "qwen/qwen3.6-max-preview" {
+        $REASONING_BUDGET_MODE = "max_tokens"
+        $REASONING_MAX_TOKENS_LIST = @(0, 512, 1024, 2048, 4096)
+    }
+    "openai/gpt-5.4" { $REASONING_EFFORTS = @("none", "low", "medium", "high", "xhigh") }
+    "google/gemini-3.1-pro-preview" { $REASONING_EFFORTS = @("low", "medium", "high") }
+    "deepseek/deepseek-v4-pro" { $REASONING_EFFORTS = @("none", "high", "xhigh") }
+    "anthropic/claude-opus-4.6" {
+        $REASONING_BUDGET_MODE = "max_tokens"
+        $REASONING_MAX_TOKENS_LIST = @(0, 1024, 2048, 4096)
+    }
+    default { throw "Specify an active RQ2.1 model with -Model, e.g. openai/gpt-5.4" }
+}
 
 if ($args.Count -ne 0) {
-    Write-Host "Error: scripts/eval_RQ2_1.ps1 does not accept arguments." -ForegroundColor Red
+    Write-Host "Error: scripts/eval_RQ2_1.ps1 does not accept extra arguments." -ForegroundColor Red
     Write-Host "Usage: .\scripts\eval_RQ2_1.ps1"
     exit 1
 }
@@ -52,7 +61,7 @@ if (-not $env:OPENROUTER_API_KEY) {
     exit 1
 }
 
-$DATA_PATH = "data/pdp4k"
+$DATA_PATH = "data/PDP-Bench"
 $SPLIT = "test_rq2"
 $MAX_TOKENS = 16384
 $CONCURRENCY = 20

@@ -171,7 +171,7 @@ python eval/evaluate_openrouter.py \
 
 ```powershell
 .\scripts\eval_RQ1.ps1
-.\scripts\eval_RQ2_1.ps1
+.\scripts\eval_RQ2_1.ps1 -Model openai/gpt-5.4
 ```
 
 ```bash
@@ -202,7 +202,7 @@ python train/dapo.py \
   --max-samples 32
 ```
 
-以下示例训练均衡组。两个训练脚本都指定了 DeepSpeed 参数 `--include localhost:0,1`，运行前请确认 GPU 0、1 可用，或将该参数改为分配给你的设备。训练其他组时，可将 `balanced` 替换为一个或多个组名，如 `DNP-40 DNP-55`。
+以下示例训练均衡组。两个训练脚本均可通过 `GPUS=2,3` 等指定设备，默认使用 `CUDA_VISIBLE_DEVICES`，未设置时使用 `0,1`。训练其他组时，可将 `balanced` 替换为一个或多个组名，如 `DNP-40 DNP-55`。
 
 ```bash
 MODEL_PATH=models/Qwen3-8B DATA_PATH=data/pdp2k_rq3 BATCH_SIZE=8 GRAD_ACCUM=64 \

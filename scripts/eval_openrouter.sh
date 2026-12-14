@@ -74,8 +74,8 @@ fi
 
 # ---- 参数配置（直接在此修改） ----
 MODEL="qwen/qwen3-30b-a3b-thinking-2507"         # OpenRouter 模型标识符
-DATA_PATH="data/pdp4k"
-MAX_TOKENS=4096
+DATA_PATH="data/PDP-Bench"
+MAX_TOKENS=8192
 CONCURRENCY=20                 # 并发请求数
 BATCH_SIZE=100                 # 分批大小
 OUTPUT_DIR="results"

@@ -13,10 +13,7 @@
 #
 # Budget semantics:
 #   - effort budgets: none / low / medium / high / xhigh
-#   - numeric budgets: 0 / 512 / 1024 / ...
-#   - numeric budget 0 means "reasoning disabled", implemented via
-#     --reasoning-effort none because evaluate_openrouter_rq2.py does not
-#     accept --reasoning-max-tokens 0.
+#   - numeric budgets: 0 (disabled), 1024, 2048, 4096
 #
 # Usage:
 #   .\scripts\eval_RQ2_1_resample.ps1
@@ -62,12 +59,6 @@ $MODEL_CONFIGS = @(
         ModelId     = "deepseek/deepseek-v4-pro"
         BudgetMode  = "effort"
         Budgets     = @("none", "high", "xhigh")
-    },
-    [PSCustomObject]@{
-        DisplayName = "Qwen3.6-Max"
-        ModelId     = "qwen/qwen3.6-max-preview"
-        BudgetMode  = "max_tokens"
-        Budgets     = @(0, 512, 1024, 2048, 4096)
     }
 )
 

@@ -7,10 +7,10 @@
 set -euo pipefail
 
 # ---- 参数配置（直接在此修改） ----
-MODEL_PATH="checkpoints/DAPO-0.6B-0320" # results/grpo
-DATA_PATH="data/pdp4k"
-MAX_MODEL_LEN=4096
-MAX_TOKENS=4096
+MODEL_PATH="${MODEL_PATH:-models/Qwen3-8B}"
+DATA_PATH="data/PDP-Bench"
+MAX_MODEL_LEN=16384
+MAX_TOKENS=8192
 TP_SIZE=1                  # 张量并行数
 GPU_UTIL=0.9
 OUTPUT_DIR="results"

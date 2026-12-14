@@ -30,14 +30,16 @@ if [ -z "${OPENROUTER_API_KEY:-}" ]; then
 fi
 
 # ---- 参数配置 ----
+# Historical only: qwen/qwen3.6-max-preview is no longer available.
 MODELS=(
-    "openai/gpt-5.5"
+    "openai/gpt-5.4"
     "google/gemini-3.1-pro-preview"
     "deepseek/deepseek-v4-pro"
-    "qwen/qwen3.6-max-preview"
-    "moonshotai/kimi-k2.6"
+    "anthropic/claude-opus-4.6"
+    "openai/gpt-oss-20b"
+    "qwen/qwen3.5-35b-a3b"
 )
-DATA_PATH="data/pdp4k"
+DATA_PATH="data/PDP-Bench"
 MAX_TOKENS=8192
 CONCURRENCY=20
 BATCH_SIZE=100

@@ -10,21 +10,21 @@
 #   original, definitions, one_shot
 #
 # Usage:
-#   .\scripts\eval_RQ2_3.ps1
+#   .\scripts\eval_RQ2_3.ps1 -Model openai/gpt-5.4
 # =============================================================
 
-param()
+param([ValidateSet("qwen/qwen3.6-max-preview", "openai/gpt-5.4", "google/gemini-3.1-pro-preview", "anthropic/claude-opus-4.6", "deepseek/deepseek-v4-pro")][string]$Model = $env:MODEL)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$MODEL = "qwen/qwen3.6-max-preview"
+if (-not $Model) { $Model = "openai/gpt-5.4" }
 
 # 与 prompt_template.PROMPT_VARIANTS 保持同步
 $VARIANTS = @("original", "definitions", "one_shot")
 
 if ($args.Count -ne 0) {
-    Write-Host "Error: scripts/eval_RQ2_3.ps1 does not accept arguments." -ForegroundColor Red
+    Write-Host "Error: scripts/eval_RQ2_3.ps1 does not accept extra arguments." -ForegroundColor Red
     Write-Host "Usage: .\scripts\eval_RQ2_3.ps1"
     exit 1
 }
@@ -48,9 +48,9 @@ if (-not $env:OPENROUTER_API_KEY) {
     exit 1
 }
 
-$DATA_PATH = "data/pdp4k"
+$DATA_PATH = "data/PDP-Bench"
 $SPLIT = "test_rq2"
-$MAX_TOKENS = 16384
+$MAX_TOKENS = 8192
 $CONCURRENCY = 20
 $BATCH_SIZE = 100
 $OUTPUT_DIR = "results/RQ2_3"

@@ -20,7 +20,7 @@ if [ -z "${OPENROUTER_API_KEY:-}" ]; then
     exit 1
 fi
 
-MODEL="${MODEL:-qwen/qwen3.6-max-preview}"
+MODEL="${MODEL:-openai/gpt-5.4}"
 INPUT_FILE="${INPUT_FILE:-data/CAIL2018/exercise_contest/data_test_charge_4k_seed42.json}"
 OUTPUT_DIR="${OUTPUT_DIR:-results/RQ1_CAIL2018_charge}"
 MAX_TOKENS="${MAX_TOKENS:-8192}"

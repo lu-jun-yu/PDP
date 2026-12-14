@@ -151,8 +151,8 @@ def main():
     )
     parser.add_argument(
         "--data-path",
-        default="data/pdp4k",
-        help="HuggingFace 数据集路径 (default: data/pdp4k)",
+        default="data/PDP-Bench",
+        help="HuggingFace 数据集路径 (default: data/PDP-Bench)",
     )
     parser.add_argument(
         "--split",

@@ -39,8 +39,8 @@ if (-not $env:OPENROUTER_API_KEY) {
 
 # ---- 参数配置 ----
 $MODEL       = "deepseek/deepseek-v4-pro"
-$DATA_PATH   = "data/pdp4k"
-$MAX_TOKENS  = 4096
+$DATA_PATH   = "data/PDP-Bench"
+$MAX_TOKENS  = 8192
 $TEMPERATURE = 1.0
 $TOP_P       = 0.95
 $TOP_K       = 20

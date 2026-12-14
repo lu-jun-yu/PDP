@@ -2,8 +2,8 @@
 # =============================================================
 #  scripts/eval_RQ2_2.sh — RQ2.2 Legal LLM Transfer 单卡 vLLM 评估
 #
-#  对 pdp4k 的 test split (4630 条) × 8 次重复评估单个本地模型，
-#  目标硬件: 单卡 4090 48GB (TP=1)。每次仅评估一个模型，
+#  对 PDP-Bench 的 test split (3,950 条) × 8 次重复评估单个本地模型，
+#  目标硬件: 单卡 H200 (TP=1)。每次仅评估一个模型，
 #  RQ2.2 的 6 个 base/legal 模型需循环调用本脚本 6 次。
 #
 #  说明:
@@ -18,7 +18,7 @@
 #    bash scripts/eval_RQ2_2.sh /path/to/LegalDelta
 #
 #  可选环境变量覆盖默认值:
-#    NUM_REPEATS=8  MAX_MODEL_LEN=8192  MAX_TOKENS=4096
+#    NUM_REPEATS=8  MAX_MODEL_LEN=16384 MAX_TOKENS=8192
 #    GPU_UTIL=0.92  BATCH_SIZE=200      DTYPE=auto
 #    OUTPUT_DIR=results/RQ2_2           SEED=42
 #    SPLIT=test                          VARIANT=original
@@ -42,7 +42,7 @@ if [[ ! -d "$MODEL_PATH" ]]; then
 fi
 
 # ---- 参数配置（环境变量可覆盖） ----
-DATA_PATH="${DATA_PATH:-data/pdp4k}"
+DATA_PATH="${DATA_PATH:-data/PDP-Bench}"
 SPLIT="${SPLIT:-test}"
 NUM_REPEATS="${NUM_REPEATS:-8}"
 MAX_MODEL_LEN="${MAX_MODEL_LEN:-16384}"
@@ -58,7 +58,7 @@ VARIANT="${VARIANT:-original}"
 MODEL_NAME="$(basename "$MODEL_PATH")"
 
 echo "============================================================="
-echo "RQ2.2 Legal LLM Transfer 评估 (单卡 4090 48GB)"
+echo "RQ2.2 Legal LLM Transfer 评估 (单卡 H200)"
 echo "  模型:          $MODEL_PATH ($MODEL_NAME)"
 echo "  数据:          $DATA_PATH [$SPLIT]"
 echo "  num_repeats:   $NUM_REPEATS"

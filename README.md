@@ -171,7 +171,7 @@ Before running batch scripts, check their model IDs, dataset paths, and repeat c
 
 ```powershell
 .\scripts\eval_RQ1.ps1
-.\scripts\eval_RQ2_1.ps1
+.\scripts\eval_RQ2_1.ps1 -Model openai/gpt-5.4
 ```
 
 ```bash
@@ -202,7 +202,7 @@ python train/dapo.py \
   --max-samples 32
 ```
 
-Both training scripts specify `--include localhost:0,1` for DeepSpeed. Use these examples only if GPUs 0 and 1 are allocated to you, or change that argument to match your allocation. Replace `balanced` with one or more split names, such as `DNP-40 DNP-55`, to train other groups.
+Set `GPUS` to the allocated GPU indices, e.g. `GPUS=2,3`. Both scripts default to `CUDA_VISIBLE_DEVICES` if set, otherwise `0,1`. Replace `balanced` with one or more split names, such as `DNP-40 DNP-55`, to train other groups.
 
 ```bash
 MODEL_PATH=models/Qwen3-8B DATA_PATH=data/pdp2k_rq3 BATCH_SIZE=8 GRAD_ACCUM=64 \

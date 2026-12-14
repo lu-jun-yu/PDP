@@ -309,6 +309,9 @@ async def run_batch(
             "raw_output": generated_text,
         }
         completed[idx] = record
+        if generated.get("api_error"):
+            record["api_error"] = generated["api_error"]
+            record["api_response_id"] = generated.get("api_response_id")
 
         # 追加写入断点文件（加锁保证写入顺序）
         async with file_lock:
@@ -341,14 +344,14 @@ def main():
     )
     parser.add_argument(
         "--data-path",
-        default="data/pdp4k",
-        help="HuggingFace 数据集路径 (default: data/pdp4k)",
+        default="data/PDP-Bench",
+        help="HuggingFace 数据集路径 (default: data/PDP-Bench)",
     )
     parser.add_argument(
         "--max-tokens",
         type=int,
-        default=2048,
-        help="生成的最大 token 数 (default: 2048)",
+        default=8192,
+        help="生成的最大 token 数 (default: 8192)",
     )
     parser.add_argument(
         "--temperature",
@@ -663,6 +666,9 @@ def main():
             "raw_output": record["raw_output"],
         }
         ref_dec = normalize_decision_label(record["reference"].get("decision", ""))
+        for key in ("reuse_provenance", "api_error", "api_response_id", "api_failure_evidence"):
+            if key in record:
+                entry[key] = record[key]
         pred_dec = normalize_decision_label(record["prediction"].get("decision", ""))
         if ref_dec is None:
             details_groups["参考标签解析错误"].append(entry)
@@ -701,6 +707,7 @@ async def call_openrouter(
     semaphore: asyncio.Semaphore,
     max_retries: int = 5,
     reasoning_max_tokens: int | None = None,
+    seed: int | None = None,
 ) -> dict:
     """Stable OpenRouter wrapper with a degraded retry when include_reasoning triggers empty choices."""
     if reasoning_max_tokens is not None and reasoning_effort != "auto":
@@ -714,6 +721,8 @@ async def call_openrouter(
             "messages": messages,
             "max_tokens": max_tokens,
         }
+        if seed is not None:
+            kwargs["seed"] = seed
         if temperature is not None:
             kwargs["temperature"] = temperature
         if top_p is not None:
@@ -750,6 +759,11 @@ async def call_openrouter(
                 response = await client.chat.completions.create(**build_request_kwargs())
                 choices = getattr(response, "choices", None) or []
                 if not choices:
+                    error = getattr(response, "error", None)
+                    metadata = error.get("metadata", {}) if isinstance(error, dict) else {}
+                    if metadata.get("error_type") == "content_policy_violation" or metadata.get("provider_code") == "PROHIBITED_CONTENT":
+                        logger.warning("Provider explicitly refused the input; recording an invalid prediction without retry")
+                        return {"content": "", "reasoning": "", "api_error": error, "api_response_id": getattr(response, "id", None)}
                     raise ValueError(
                         "OpenRouter returned empty choices (transient or unsupported params)"
                     )

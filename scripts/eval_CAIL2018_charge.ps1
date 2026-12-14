@@ -45,7 +45,7 @@ $MODELS = @(
     "google/gemini-3.1-pro-preview",
     "anthropic/claude-opus-4.6",
     "deepseek/deepseek-v4-pro",
-    "qwen/qwen3.6-max-preview",
+    # Historical only: qwen/qwen3.6-max-preview is no longer available.
     "openai/gpt-oss-20b",
     "qwen/qwen3.5-35b-a3b"
 )

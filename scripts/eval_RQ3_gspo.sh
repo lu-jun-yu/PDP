@@ -10,7 +10,7 @@
 #    bash scripts/eval_RQ3_gspo.sh
 #    bash scripts/eval_RQ3_gspo.sh balanced
 #    RQ3_GROUPS="balanced DNP-40" bash scripts/eval_RQ3_gspo.sh
-#    CHECKPOINT_PATH=checkpoints/RQ3_GSPO/.../checkpoint-30 bash scripts/eval_RQ3_gspo.sh
+#    CHECKPOINT_PATH=checkpoints/RQ3_GSPO/.../checkpoint-60 bash scripts/eval_RQ3_gspo.sh
 #    SPLIT=test_rq2 NUM_REPEATS=8 bash scripts/eval_RQ3_gspo.sh balanced
 #    DRY_RUN=1 bash scripts/eval_RQ3_gspo.sh
 # =============================================================
@@ -34,9 +34,9 @@ else
 fi
 
 # ---- Evaluation parameters aligned with scripts/eval_RQ3.sh ----
-DATA_PATH="${DATA_PATH:-data/pdp4k}"
+DATA_PATH="${DATA_PATH:-data/PDP-Bench}"
 SPLIT="${SPLIT:-test}"
-NUM_REPEATS="${NUM_REPEATS:-1}"
+NUM_REPEATS="${NUM_REPEATS:-8}"
 MAX_MODEL_LEN="${MAX_MODEL_LEN:-16384}"
 MAX_TOKENS="${MAX_TOKENS:-8192}"
 TP_SIZE="${TP_SIZE:-1}"

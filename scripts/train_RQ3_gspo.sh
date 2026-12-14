@@ -10,8 +10,7 @@
 #  默认设置：
 #    - 数据集: data/pdp2k_rq3
 #    - prompt: original
-#    - 训练组: natural / balanced / P-40 / P-55 / DNP-40 / DNP-55 /
-#             SNP-40 / SNP-55 / IENP-40 / IENP-55
+#    - 默认训练组: balanced；另可选 DNP/SNP/IENP 的 40% 和 55% 组
 #    - seed: 42
 #
 #  用法：
@@ -42,21 +41,22 @@ if [[ "${GSPO_LOG_ACTIVE:-0}" != "1" ]]; then
     echo "[train_RQ3_gspo] log_file=$LOG_FILE"
 fi
 
-export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+# export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 # ---- GPU / DeepSpeed ----
-if command -v nvidia-smi >/dev/null 2>&1; then
-    DETECTED_GPUS=$(nvidia-smi -L 2>/dev/null | wc -l)
-else
-    DETECTED_GPUS=0
-fi
-NUM_GPUS="${NUM_GPUS:-$DETECTED_GPUS}"
-if [[ "$NUM_GPUS" -lt 1 ]]; then
-    echo "错误: 未检测到 GPU；如需手动指定，请设置 NUM_GPUS。"
+GPUS="${GPUS-${CUDA_VISIBLE_DEVICES-0,1}}"
+if [[ ! "$GPUS" =~ ^[0-9]+(,[0-9]+)*$ ]]; then
+    echo "GPUS must contain comma-separated GPU indices." >&2
     exit 1
 fi
+IFS=',' read -r -a GPU_IDS <<< "$GPUS"
+if [[ "${NUM_GPUS:-${#GPU_IDS[@]}}" != "${#GPU_IDS[@]}" ]]; then
+    echo "NUM_GPUS does not match GPUS=$GPUS" >&2
+    exit 1
+fi
+NUM_GPUS="${#GPU_IDS[@]}"
 
-_default_deepspeed="configs/ds_zero1.json"
+_default_deepspeed="configs/ds_zero2.json"
 if [[ "${OFFLOAD_OPTIMIZER:-0}" == "1" ]]; then
   _default_deepspeed="configs/ds_zero1_offload.json"
 fi
@@ -68,7 +68,7 @@ DATA_PATH="${DATA_PATH:-data/pdp2k_rq3}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-checkpoints/RQ3_GSPO}"
 PROMPT_VARIANT="${PROMPT_VARIANT:-original}"
 
-DEFAULT_GROUPS="balanced DNP-40 DNP-55 SNP-40 SNP-55 IENP-40 IENP-55" # natural
+DEFAULT_GROUPS="balanced" # DNP-40 DNP-55 SNP-40 SNP-55 IENP-40 IENP-55
 if [[ $# -gt 0 ]]; then
     RQ3_GROUPS="$*"
 else
@@ -83,20 +83,20 @@ MAX_PROMPT_LENGTH="${MAX_PROMPT_LENGTH:-1536}"
 NUM_GENERATIONS="${NUM_GENERATIONS:-8}"
 
 # ---- vLLM ----
-VLLM_GPU_MEM_UTIL="${VLLM_GPU_MEM_UTIL:-0.50}"
+VLLM_GPU_MEM_UTIL="${VLLM_GPU_MEM_UTIL:-0.18}"
 VLLM_TP="${VLLM_TP:-1}"
 
 # ---- 训练 ----
 NUM_EPOCHS="${NUM_EPOCHS:-2}"
-BATCH_SIZE="${BATCH_SIZE:-16}"
+BATCH_SIZE="${BATCH_SIZE:-8}"
 GRAD_ACCUM="${GRAD_ACCUM:-64}"
 LR="${LR:-1e-5}"
 
 # ---- LoRA ----
 USE_LORA="${USE_LORA:-0}"
-LORA_R="${LORA_R:-32}"
-LORA_ALPHA="${LORA_ALPHA:-64}"
-LORA_DROPOUT="${LORA_DROPOUT:-0.05}"
+LORA_R="${LORA_R:-128}"
+LORA_ALPHA="${LORA_ALPHA:-256}"
+LORA_DROPOUT="${LORA_DROPOUT:-0.0}"
 LORA_BIAS="${LORA_BIAS:-none}"
 LORA_TARGET_MODULES="${LORA_TARGET_MODULES:-q_proj k_proj v_proj o_proj gate_proj up_proj down_proj}"
 
@@ -107,7 +107,7 @@ STEPS_PER_GENERATION="${STEPS_PER_GENERATION:-}"
 
 # ---- 日志与保存 ----
 LOGGING_STEPS="${LOGGING_STEPS:-2}"
-SAVE_STEPS="${SAVE_STEPS:-30}"
+SAVE_STEPS="${SAVE_STEPS:-60}"
 WANDB_PROJECT="${WANDB_PROJECT:-PDP-RQ3}"
 
 mkdir -p "$OUTPUT_ROOT"
@@ -146,7 +146,7 @@ for GROUP in $RQ3_GROUPS; do
     OUTPUT_DIR="${OUTPUT_ROOT}/${RUN_NAME}"
 
     CMD=(
-        deepspeed --num_gpus "$NUM_GPUS"
+        deepspeed --include "localhost:$GPUS"
         train/gspo.py
         --deepspeed "$DEEPSPEED_CONFIG"
         --model-path "$MODEL_PATH"

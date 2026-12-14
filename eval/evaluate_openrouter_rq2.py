@@ -3,8 +3,8 @@
 """
 eval/evaluate_openrouter_rq2.py
 
-对 pdp4k 的 test_rq2 split 进行评估：每条样本重复调用模型 num_repeats 次（默认 5），
-用于 RQ2 稳定性 / 方差分析。指标在「展开后的总次数」上计算（如 100×5=500）。
+对 PDP-Bench 的 test_rq2 split 进行评估：每条样本重复调用模型 num_repeats 次（默认 8），
+按 run_id 计算 F1 均值与标准误，同时保留全部推理记录（如 100×8=800）。
 
 OpenRouter 与 RQ1 共用 eval.evaluate_openrouter.call_openrouter；raw_reasoning 仅保存 API
 返回的推理字段（与 raw_output 无关，不从正文抄录）。
@@ -70,6 +70,7 @@ async def run_repeat_batch(
     concurrency: int,
     checkpoint_file: str,
     completed: dict,
+    base_seed: int = 42,
 ) -> int:
     """tasks: (sample_index, run_id, messages)。断点键为 (sample_index, run_id)。"""
     semaphore = asyncio.Semaphore(concurrency)
@@ -92,6 +93,7 @@ async def run_repeat_batch(
             reasoning_effort,
             semaphore,
             reasoning_max_tokens=reasoning_max_tokens,
+            seed=base_seed + run_id,
         )
         generated_text = generated["content"]
         parsed = parse_answer(generated_text)
@@ -114,6 +116,9 @@ async def run_repeat_batch(
             "raw_output": generated_text,
         }
         key = (sample_index, run_id)
+        if generated.get("api_error"):
+            record["api_error"] = generated["api_error"]
+            record["api_response_id"] = generated.get("api_response_id")
         completed[key] = record
 
         async with file_lock:
@@ -140,8 +145,8 @@ def main() -> None:
     parser.add_argument("--model", required=True, help="OpenRouter 模型 id")
     parser.add_argument(
         "--data-path",
-        default="data/pdp4k",
-        help="HuggingFace 数据集目录 (default: data/pdp4k)",
+        default="data/PDP-Bench",
+        help="HuggingFace 数据集目录 (default: data/PDP-Bench)",
     )
     parser.add_argument(
         "--split",
@@ -151,10 +156,11 @@ def main() -> None:
     parser.add_argument(
         "--num-repeats",
         type=int,
-        default=5,
-        help="每条样本重复推理次数 (default: 5)",
+        default=8,
+        help="每条样本重复推理次数 (default: 8)",
     )
-    parser.add_argument("--max-tokens", type=int, default=2048)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--max-tokens", type=int, default=8192)
     parser.add_argument("--temperature", type=float, default=None)
     parser.add_argument("--top-p", type=float, default=None)
     parser.add_argument("--top-k", type=int, default=None)
@@ -191,8 +197,13 @@ def main() -> None:
             "--reasoning-max-tokens 与 --reasoning-effort 不能同时使用；"
             "使用 max_tokens 时请省略 --reasoning-effort（默认 auto）"
         )
-    if args.reasoning_max_tokens is not None and args.reasoning_max_tokens < 1:
-        parser.error("--reasoning-max-tokens 须为正整数")
+    if args.reasoning_max_tokens == 0:
+        args.reasoning_max_tokens = None
+        args.reasoning_effort = "none"
+    if args.reasoning_max_tokens is not None and args.reasoning_max_tokens >= args.max_tokens:
+        parser.error("--reasoning-max-tokens must be smaller than --max-tokens")
+    if args.reasoning_max_tokens is not None and args.reasoning_max_tokens < 0:
+        parser.error("--reasoning-max-tokens 须为非负整数")
     if args.reasoning_max_tokens is not None and args.reasoning_max_tokens < 1024:
         logger.warning(
             "reasoning.max_tokens=%s 低于 OpenRouter 文档对 Anthropic 等模型的常见下限 1024；"
@@ -253,6 +264,8 @@ def main() -> None:
             f"{args.prompt_variant}_reasoning_{args.reasoning_effort}_"
             f"rq2_{args.split}_r{args.num_repeats}"
         )
+    if args.seed != 42:
+        variant_tag += f"_seed{args.seed}"
     checkpoint_file = os.path.join(
         args.output_dir, f"{model_name}_{variant_tag}_checkpoint.jsonl"
     )
@@ -332,6 +345,7 @@ def main() -> None:
                     concurrency=args.concurrency,
                     checkpoint_file=checkpoint_file,
                     completed=completed,
+                    base_seed=args.seed,
                 )
             )
             elapsed = time.time() - start_time
@@ -413,6 +427,9 @@ def main() -> None:
                 "raw_reasoning": record.get("raw_reasoning", ""),
                 "raw_output": record["raw_output"],
             })
+            for key in ("reuse_provenance", "api_error", "api_response_id", "api_failure_evidence"):
+                if key in record:
+                    detail_entries[-1][key] = record[key]
 
     metrics_file = os.path.join(result_subdir, "metrics.md")
     md = build_metrics_markdown(
