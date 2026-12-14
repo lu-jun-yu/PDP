@@ -163,14 +163,6 @@ def main() -> None:
         default="data/PDP-Bench",
         help="输出目录 (default: data/PDP-Bench)",
     )
-    parser.add_argument(
-        "--old-dataset-dir",
-        default="data/PDP-Bench_v1",
-        help=(
-            "提供 test_rq2 ID 和顺序的旧版本地 HuggingFace 数据集 "
-            "(default: data/PDP-Bench_v1)"
-        ),
-    )
     args = parser.parse_args()
 
     input_file = Path(args.input_file)
